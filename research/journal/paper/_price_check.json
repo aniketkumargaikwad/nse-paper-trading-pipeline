@@ -1,26 +1,38 @@
 {
- "sessions": 30,
+ "sessions": 31,
  "first": "2026-10-14",
- "last": "2026-11-27",
+ "last": "2026-11-30",
  "no_file": [
   "2026-10-20",
   "2026-11-10",
-  "2026-11-24"
+  "2026-11-24",
+  "2026-12-01"
  ],
  "added_sessions": [],
- "filled": 202,
+ "filled": 36,
  "filled_examples": [
-  "360ONE.NS 2026-11-27",
-  "ABB.NS 2026-11-27",
-  "ABCAPITAL.NS 2026-11-27",
-  "ADANIENSOL.NS 2026-11-27",
-  "ADANIENT.NS 2026-11-27",
-  "ADANIGREEN.NS 2026-11-27",
-  "ADANIPORTS.NS 2026-11-27",
-  "ADANIPOWER.NS 2026-11-27",
-  "ALKEM.NS 2026-11-27",
-  "AMBUJACEM.NS 2026-11-27"
+  "ABCAPITAL.NS 2026-11-30",
+  "ALKEM.NS 2026-11-30",
+  "BAJAJ-AUTO.NS 2026-11-30",
+  "BANKINDIA.NS 2026-11-30",
+  "BLUESTARCO.NS 2026-11-30",
+  "CHOLAFIN.NS 2026-11-30",
+  "CIPLA.NS 2026-11-30",
+  "DLF.NS 2026-11-30",
+  "EICHERMOT.NS 2026-11-30",
+  "FORTIS.NS 2026-11-30"
  ],
- "compared": 5858,
- "disagree": []
+ "compared": 6226,
+ "disagree": [
+  {
+   "ticker": "TECHM.NS",
+   "day": "2026-10-14",
+   "pct": -50.41
+  },
+  {
+   "ticker": "TECHM.NS",
+   "day": "2026-11-30",
+   "pct": 100.0
+  }
+ ]
 }

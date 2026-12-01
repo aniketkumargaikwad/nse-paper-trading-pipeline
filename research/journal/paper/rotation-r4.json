@@ -4,11 +4,11 @@
  "title": "Momentum rotation, 10 stocks (R4)",
  "training": "3.5% a month in training, worst fall 43% - on today's stock list, about 1% a month of it hindsight",
  "start": "2026-10-21",
- "as_of": "2026-11-27",
- "complete_through": "2026-11-27",
+ "as_of": "2026-11-30",
+ "complete_through": "2026-11-30",
  "capital": 500000.0,
- "value": 520096.16,
- "nifty_hold": 561282.0,
+ "value": 538541.71,
+ "nifty_hold": 573191.66,
  "state": "running",
  "equity": [
   [
@@ -138,8 +138,13 @@
   ],
   [
    "2026-11-27",
-   520096.16,
-   561282.0
+   520096.15,
+   561281.99
+  ],
+  [
+   "2026-11-30",
+   538541.71,
+   573191.66
   ]
  ],
  "open": [
@@ -197,91 +202,91 @@
    "what": "LAURUSLABS",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 6.506,
-   "pnl": 3246.73,
+   "return_pct": 9.459,
+   "pnl": 4720.13,
    "bought_at": 2347.0,
-   "last": 2504.4
+   "last": 2573.7
   },
   {
    "what": "MCX",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 19.837,
-   "pnl": 9898.63,
+   "return_pct": 26.014,
+   "pnl": 12981.1,
    "bought_at": 3249.0,
-   "last": 3900.0
+   "last": 4100.7
   },
   {
    "what": "POWERINDIA",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 10.626,
-   "pnl": 5302.48,
+   "return_pct": 13.885,
+   "pnl": 6928.49,
    "bought_at": 28080.0,
-   "last": 31120.0
+   "last": 32035.0
   },
   {
    "what": "BHEL",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 6.636,
-   "pnl": 3311.52,
+   "return_pct": 9.814,
+   "pnl": 4897.15,
    "bought_at": 394.95,
-   "last": 421.95
+   "last": 434.5
   },
   {
    "what": "MOTHERSON",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 1.372,
-   "pnl": 684.79,
+   "return_pct": 8.561,
+   "pnl": 4271.94,
    "bought_at": 159.0,
-   "last": 161.5
+   "last": 172.93
   },
   {
    "what": "AUROPHARMA",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 6.617,
-   "pnl": 3301.92,
+   "return_pct": 10.564,
+   "pnl": 5271.21,
    "bought_at": 1677.45,
-   "last": 1791.8
+   "last": 1858.0
   },
   {
    "what": "IDEA",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": -5.914,
-   "pnl": -2951.23,
+   "return_pct": -5.18,
+   "pnl": -2584.61,
    "bought_at": 12.25,
-   "last": 11.55
+   "last": 11.64
   },
   {
    "what": "NATIONALUM",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": -6.07,
-   "pnl": -3028.76,
+   "return_pct": -3.381,
+   "pnl": -1686.96,
    "bought_at": 323.54,
-   "last": 304.55
+   "last": 313.25
   },
   {
    "what": "BHARATFORG",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 0.804,
-   "pnl": 401.08,
+   "return_pct": 4.3,
+   "pnl": 2145.62,
    "bought_at": 1753.4,
-   "last": 1771.0
+   "last": 1832.3
   },
   {
    "what": "SOLARINDS",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": -0.138,
-   "pnl": -68.99,
+   "return_pct": 3.206,
+   "pnl": 1599.64,
    "bought_at": 19438.0,
-   "last": 19450.0
+   "last": 20100.0
   }
  ]
 }

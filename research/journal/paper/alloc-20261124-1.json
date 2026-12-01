@@ -4,11 +4,11 @@
  "title": "Midcap150 Momentum 50 + NIFTY500 Momentum 50, each on own 100-day average, vol target 30% (AI, 2026-11-24)",
  "training": "1.65% a month (20.1% a year against NIFTY 50's 12.2%), worst fall 27%, luck test t = 3.26 - on NSE's own index histories 2006-04-10 to 2025-11-21, 2008 included, fund fee charged; exam year not opened (only the day's best passer is examined)",
  "start": "2026-11-25",
- "as_of": "2026-11-27",
- "complete_through": "2026-11-27",
+ "as_of": "2026-11-30",
+ "complete_through": "2026-11-30",
  "capital": 500000.0,
- "value": 500159.56,
- "nifty_hold": 495893.99,
+ "value": 500198.83,
+ "nifty_hold": 506415.74,
  "state": "running",
  "equity": [
   [
@@ -25,14 +25,52 @@
    "2026-11-27",
    500159.56,
    495893.99
+  ],
+  [
+   "2026-11-30",
+   500198.83,
+   506415.74
   ]
  ],
  "open": [
   {
+   "holding": "NIFTY MIDCAP150 MOMENTUM 50",
+   "share": "10%"
+  },
+  {
+   "holding": "NIFTY500 MOMENTUM 50",
+   "share": "10%"
+  },
+  {
    "holding": "cash (6% a year)",
-   "share": "100%"
+   "share": "80%"
   }
  ],
- "closed": [],
- "round_trips": []
+ "closed": [
+  {
+   "decided": "2026-11-27",
+   "filled": "2026-11-30",
+   "action": "part 1: NIFTY MIDCAP150 MOMENTUM 50 50%, NIFTY500 MOMENTUM 50 50%"
+  }
+ ],
+ "round_trips": [
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-11-30",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -100.04,
+   "bought_at": 79620.52,
+   "last": 79620.52
+  },
+  {
+   "what": "NIFTY500 MOMENTUM 50",
+   "opened": "2026-11-30",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -100.04,
+   "bought_at": 67406.62,
+   "last": 67406.62
+  }
+ ]
 }
