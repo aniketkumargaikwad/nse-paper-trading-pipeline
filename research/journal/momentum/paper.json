@@ -1,15 +1,22 @@
 {
- "as_of": "2026-11-30",
+ "as_of": "2026-12-02",
  "start": "2026-10-20",
  "capital": 500000.0,
- "state": "cash",
- "value": 503200.83,
- "momentum_hold": 547365.21,
- "nifty_hold": 573526.71,
- "nifty_close": 39768.17,
- "nifty_average": 36334.79,
+ "state": "invested",
+ "value": 499758.39,
+ "momentum_hold": 539934.38,
+ "nifty_hold": 562988.16,
+ "nifty_close": 39037.43,
+ "nifty_average": 36338.42,
  "signal_now": "above",
- "decisions": [],
+ "decisions": [
+  {
+   "decided": "2026-11-30",
+   "filled": "2026-12-01",
+   "action": "buy the Momentum 30 index",
+   "cost": 1006.56
+  }
+ ],
  "equity": [
   [
    "2026-10-21",
@@ -178,6 +185,18 @@
    503200.83,
    547365.21,
    573526.71
+  ],
+  [
+   "2026-12-01",
+   502274.55,
+   542652.82,
+   567884.2
+  ],
+  [
+   "2026-12-02",
+   499758.39,
+   539934.38,
+   562988.16
   ]
  ]
 }
