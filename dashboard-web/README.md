@@ -11,9 +11,10 @@ that passed are doing in paper trading. Live at https://strategy-lab-five.vercel
 - **Pages**: Overview, Paper trading, Index plans, Options, Stock momentum, Research journal,
   System health (live from GitHub's public API, in the browser), How it works.
   Each table row opens a full-details page.
-- **Hosting**: Vercel project `strategy-lab`, root directory `dashboard-web`. Once the project is
-  connected to the GitHub repo, every push rebuilds it; `vercel.json`'s `ignoreCommand` skips
-  pushes that change neither `research/` nor this folder.
+- **Hosting**: Vercel project `strategy-lab`, root directory `dashboard-web`, connected to this
+  GitHub repo (production branch `main`). Every push to main rebuilds it, including the daily
+  research commits; `vercel.json`'s `ignoreCommand` skips pushes that change neither `research/`
+  nor this folder.
 
 ```bash
 npm install
@@ -21,5 +22,5 @@ npm run dev      # http://localhost:3000
 npm run build    # writes the static site to out/
 ```
 
-From the repository root, `vercel deploy --prod` publishes by hand (`.vercelignore` limits the
-upload to this folder and the research files).
+To publish by hand anyway, run `vercel deploy --prod` from the repository root (`.vercelignore`
+limits the upload to this folder and the research files).
