@@ -223,5 +223,32 @@
    "name": "A-20261128-midcap150-momentum-50-alpha-low-vol-30-f-v1"
   },
   "training": "1.79% a month (22.1% a year against NIFTY 50's 12.2%), worst fall 23%, luck test t = 3.98 - on NSE's own index histories 2006-04-10 to 2025-11-27, 2008 included, fund fee charged; exam year -14.7% against NIFTY 50's -1.3% - FAILED: 13.4 points behind NIFTY 50 in the exam year (limit 5)"
+ },
+ {
+  "key": "alloc-20261202-1",
+  "title": "Midcap150 Momentum 50, vol target 20% + own 100-day average, weekly",
+  "day": "2026-12-02",
+  "start": "2026-12-03",
+  "document": {
+   "decide": "weekly",
+   "filters": {
+    "above_own_average": 100
+   },
+   "hold": 1,
+   "name": "A-20261202-midcap150-momentum-50-vol-target-20-own--v1",
+   "rank": {
+    "by": "none"
+   },
+   "universe": [
+    "NIFTY MIDCAP150 MOMENTUM 50"
+   ],
+   "version": "alloc/1",
+   "volatility_target": {
+    "percent": 20,
+    "sessions": 60
+   },
+   "weighting": "equal"
+  },
+  "training": "1.69% a month (21.0% a year against NIFTY 50's 12.2%), worst fall 20%, luck test t = 3.88 - on NSE's own index histories 2006-04-10 to 2025-12-01, 2008 included, fund fee charged; exam year -8.6% against NIFTY 50's +0.5% - FAILED: 9.0 points behind NIFTY 50 in the exam year (limit 5)"
  }
 ]

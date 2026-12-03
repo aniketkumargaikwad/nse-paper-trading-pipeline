@@ -237,7 +237,7 @@ def message(day: date, outcome: Any, final: Any, pick: Any, exam: dict[str, Any]
 # --- promotion: a pass starts paper-trading by itself (owner, 18 Nov 2026) ------------------
 
 PROMOTED = Path("research/paper/promoted.json")      # shared with the index research (research/alloc_day.py)
-MAX_PROMOTED = 3                                      # options books this research may have running at once
+MAX_PROMOTED = 50                                     # a runaway guard only: every pass is paper-traded (was 3 until 3 Dec 2026)
 
 
 def promote(day: date, version: Any, pick: Any, exam: dict[str, Any] | None, root: Path | None = None

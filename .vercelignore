@@ -1,0 +1,12 @@
+# Only the website (dashboard-web/) and the research files it reads are uploaded by
+# `vercel deploy`. Everything else (price data, Python code, the F&O store) stays local.
+/*
+!/dashboard-web
+!/research
+!/vercel.json
+/research/*
+!/research/journal
+!/research/paper
+/dashboard-web/node_modules
+/dashboard-web/.next
+/dashboard-web/out

@@ -493,7 +493,7 @@ def message(day: date, outcome: Any, final: Any, exam: dict | None, *, dry_run: 
 
 
 PROMOTED = Path("research/paper/promoted.json")      # shared with the other research tracks
-MAX_PROMOTED = 6
+MAX_PROMOTED = 50                   # a runaway guard only: every pass is paper-traded (was 6 until 3 Dec 2026)
 
 
 def promote(day: date, version: Any, exam: dict | None, root: Path | None = None) -> tuple[dict | None, str]:

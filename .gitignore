@@ -41,3 +41,6 @@ skills-lock.json
 
 # Momentum research prices and NSE index levels: re-downloaded, never committed.
 data/rotation/
+
+# Vercel project link (dashboard-web site)
+.vercel

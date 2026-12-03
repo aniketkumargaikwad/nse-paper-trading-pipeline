@@ -88,7 +88,7 @@ NEIGHBOURS_HOLD_PCT = 80.0
 # The exam year (the last 365 days, never shown to the AI) can veto a pass - the same
 # 5 points the paper books' six-month review uses.
 EXAM_BEHIND_PTS = 5.0
-MAX_PROMOTED = 6                            # paper books this track may have running at once
+MAX_PROMOTED = 50                           # a guard against a runaway bug only: every pass is paper-traded (owner, 18 Nov 2026; was 6 until 3 Dec, which refused the 2 Dec pass)
 
 FORMAT = """\
 version: alloc/1
