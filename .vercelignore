@@ -1,6 +1,9 @@
 # Only the website (dashboard-web/) and the research files it reads are uploaded by
 # `vercel deploy`. Everything else (price data, Python code, the F&O store) stays local.
+# .git stays so the "skip if nothing changed" check in dashboard-web/vercel.json works on
+# GitHub-triggered builds (the CLI never uploads .git anyway).
 /*
+!/.git
 !/dashboard-web
 !/research
 !/vercel.json

@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ../research .",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ../research . || exit 1",
   "trailingSlash": true
 }
