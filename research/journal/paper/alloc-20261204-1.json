@@ -1,0 +1,16 @@
+{
+ "key": "alloc-20261204-1",
+ "kind": "alloc",
+ "title": "Size-rotating momentum, slower 6+12m rank as a hysteresis proxy, own 100-day, vol 25% (AI, 2026-12-04)",
+ "training": "1.56% a month (19.1% a year against NIFTY 50's 12.1%), worst fall 19%, luck test t = 3.32 - on NSE's own index histories 2006-04-10 to 2025-12-03, 2008 included, fund fee charged; exam year -9.6% against NIFTY 50's -0.5% - FAILED: 9.1 points behind NIFTY 50 in the exam year (limit 5)",
+ "start": "2026-12-05",
+ "as_of": "2026-12-03",
+ "complete_through": null,
+ "capital": 500000.0,
+ "value": 500000.0,
+ "nifty_hold": 500000.0,
+ "state": "not started",
+ "equity": [],
+ "open": [],
+ "closed": []
+}

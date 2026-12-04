@@ -1,7 +1,7 @@
 {
- "sessions": 34,
+ "sessions": 35,
  "first": "2026-10-14",
- "last": "2026-12-03",
+ "last": "2026-12-04",
  "no_file": [
   "2026-10-20",
   "2026-11-10",
@@ -10,7 +10,7 @@
  "added_sessions": [],
  "filled": 0,
  "filled_examples": [],
- "compared": 6868,
+ "compared": 7068,
  "disagree": [
   {
    "ticker": "TECHM.NS",
