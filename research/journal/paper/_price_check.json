@@ -8,9 +8,20 @@
   "2026-11-24"
  ],
  "added_sessions": [],
- "filled": 0,
- "filled_examples": [],
- "compared": 7068,
+ "filled": 202,
+ "filled_examples": [
+  "360ONE.NS 2026-12-04",
+  "ABB.NS 2026-12-04",
+  "ABCAPITAL.NS 2026-12-04",
+  "ADANIENSOL.NS 2026-12-04",
+  "ADANIENT.NS 2026-12-04",
+  "ADANIGREEN.NS 2026-12-04",
+  "ADANIPORTS.NS 2026-12-04",
+  "ADANIPOWER.NS 2026-12-04",
+  "ALKEM.NS 2026-12-04",
+  "AMBUJACEM.NS 2026-12-04"
+ ],
+ "compared": 6868,
  "disagree": [
   {
    "ticker": "TECHM.NS",
