@@ -250,5 +250,38 @@
    "weighting": "equal"
   },
   "training": "1.69% a month (21.0% a year against NIFTY 50's 12.2%), worst fall 20%, luck test t = 3.88 - on NSE's own index histories 2006-04-10 to 2025-12-01, 2008 included, fund fee charged; exam year -8.6% against NIFTY 50's +0.5% - FAILED: 9.0 points behind NIFTY 50 in the exam year (limit 5)"
+ },
+ {
+  "key": "alloc-20261204-1",
+  "title": "Size-rotating momentum, slower 6+12m rank as a hysteresis proxy, own 100-day, vol 25%",
+  "day": "2026-12-04",
+  "start": "2026-12-05",
+  "document": {
+   "version": "alloc/1",
+   "universe": [
+    "NIFTY MIDCAP150 MOMENTUM 50",
+    "NIFTY200 MOMENTUM 30"
+   ],
+   "hold": 1,
+   "rank": {
+    "by": "return",
+    "lookback_months": [
+     6,
+     12
+    ],
+    "skip_months": 0
+   },
+   "weighting": "equal",
+   "filters": {
+    "above_own_average": 100
+   },
+   "volatility_target": {
+    "percent": 25,
+    "sessions": 60
+   },
+   "decide": "weekly",
+   "name": "A-20261204-size-rotating-momentum-slower-6-12m-rank-v2"
+  },
+  "training": "1.56% a month (19.1% a year against NIFTY 50's 12.1%), worst fall 19%, luck test t = 3.32 - on NSE's own index histories 2006-04-10 to 2025-12-03, 2008 included, fund fee charged; exam year -9.6% against NIFTY 50's -0.5% - FAILED: 9.1 points behind NIFTY 50 in the exam year (limit 5)"
  }
 ]
