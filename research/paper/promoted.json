@@ -283,5 +283,36 @@
    "name": "A-20261204-size-rotating-momentum-slower-6-12m-rank-v2"
   },
   "training": "1.56% a month (19.1% a year against NIFTY 50's 12.1%), worst fall 19%, luck test t = 3.32 - on NSE's own index histories 2006-04-10 to 2025-12-03, 2008 included, fund fee charged; exam year -9.6% against NIFTY 50's -0.5% - FAILED: 9.1 points behind NIFTY 50 in the exam year (limit 5)"
+ },
+ {
+  "key": "alloc-20261208-1",
+  "title": "Midcap150 Momentum 50, vol 20% + own 100-day + NIFTY 50 200-day market filter, weekly",
+  "day": "2026-12-08",
+  "start": "2026-12-09",
+  "document": {
+   "version": "alloc/1",
+   "universe": [
+    "NIFTY MIDCAP150 MOMENTUM 50"
+   ],
+   "hold": 1,
+   "rank": {
+    "by": "none"
+   },
+   "weighting": "equal",
+   "filters": {
+    "above_own_average": 100
+   },
+   "market_filter": {
+    "index": "NIFTY 50",
+    "average": 200
+   },
+   "volatility_target": {
+    "percent": 20,
+    "sessions": 60
+   },
+   "decide": "weekly",
+   "name": "A-20261208-midcap150-momentum-50-vol-20-own-100-day-v1"
+  },
+  "training": "1.68% a month (20.9% a year against NIFTY 50's 12.1%), worst fall 19%, luck test t = 3.9 - on NSE's own index histories 2006-04-10 to 2025-12-08, 2008 included, fund fee charged; exam year -0.7% against NIFTY 50's +1.4%"
  }
 ]
