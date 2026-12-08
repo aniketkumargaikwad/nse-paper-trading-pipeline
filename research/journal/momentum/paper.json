@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-04",
+ "as_of": "2026-12-07",
  "start": "2026-10-20",
  "capital": 500000.0,
  "state": "invested",
- "value": 499883.96,
- "momentum_hold": 540070.05,
- "nifty_hold": 563621.56,
- "nifty_close": 39081.35,
- "nifty_average": 36337.92,
+ "value": 502838.33,
+ "momentum_hold": 543261.93,
+ "nifty_hold": 568496.98,
+ "nifty_close": 39419.41,
+ "nifty_average": 36340.58,
  "signal_now": "above",
  "decisions": [
   {
@@ -209,6 +209,12 @@
    499883.96,
    540070.05,
    563621.56
+  ],
+  [
+   "2026-12-07",
+   502838.33,
+   543261.93,
+   568496.98
   ]
  ]
 }
