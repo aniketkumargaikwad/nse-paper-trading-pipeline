@@ -4,11 +4,11 @@
  "title": "Leader buy-and-hold (stock research, 20 Sep)",
  "training": "4.4% a month in training as a 10-slot account, 2009-2025 - on today's stock list, so flattered by hindsight; rejected then for trading 1.4 times a month",
  "start": "2026-10-21",
- "as_of": "2026-12-04",
- "complete_through": "2026-12-04",
+ "as_of": "2026-12-07",
+ "complete_through": "2026-12-07",
  "capital": 1000000.0,
- "value": 1065915.08,
- "nifty_hold": 1126583.93,
+ "value": 1065456.08,
+ "nifty_hold": 1136329.05,
  "state": "running",
  "equity": [
   [
@@ -53,118 +53,123 @@
   ],
   [
    "2026-11-02",
-   999824.83,
+   999825.22,
    1027593.77
   ],
   [
    "2026-11-03",
-   1005259.71,
+   1005261.3,
    1043815.91
   ],
   [
    "2026-11-04",
-   1006844.46,
+   1006845.56,
    1050380.62
   ],
   [
    "2026-11-05",
-   1018212.4,
+   1018214.28,
    1075631.21
   ],
   [
    "2026-11-06",
-   1035080.62,
+   1035082.45,
    1097276.14
   ],
   [
    "2026-11-09",
-   1041743.67,
+   1041744.51,
    1097903.05
   ],
   [
    "2026-11-11",
-   1045783.15,
+   1045783.99,
    1107126.55
   ],
   [
    "2026-11-12",
-   1063547.83,
+   1063548.67,
    1109068.51
   ],
   [
    "2026-11-13",
-   1057011.41,
+   1057012.25,
    1102271.51
   ],
   [
    "2026-11-16",
-   1057114.56,
+   1057115.4,
    1108706.85
   ],
   [
    "2026-11-17",
-   1054853.27,
+   1054854.1,
    1112928.47
   ],
   [
    "2026-11-18",
-   1041602.32,
+   1041603.16,
    1105938.48
   ],
   [
    "2026-11-19",
-   1048638.66,
+   1048639.5,
    1118491.51
   ],
   [
    "2026-11-20",
-   1052505.25,
+   1052506.09,
    1131042.22
   ],
   [
    "2026-11-23",
-   1042853.69,
+   1042853.93,
    1111273.59
   ],
   [
    "2026-11-25",
-   1051747.89,
+   1051748.13,
    1131859.82
   ],
   [
    "2026-11-26",
-   1043455.74,
+   1043455.98,
    1134720.24
   ],
   [
    "2026-11-27",
-   1043766.88,
+   1043767.12,
    1122563.97
   ],
   [
    "2026-11-30",
-   1067464.34,
+   1067464.58,
    1146383.32
   ],
   [
    "2026-12-01",
-   1067591.97,
+   1067592.21,
    1135103.82
   ],
   [
    "2026-12-02",
-   1060152.34,
+   1060152.58,
    1125317.02
   ],
   [
    "2026-12-03",
-   1057512.6,
+   1057512.84,
    1124374.51
   ],
   [
    "2026-12-04",
-   1065915.08,
-   1126583.93
+   1067663.62,
+   1126583.95
+  ],
+  [
+   "2026-12-07",
+   1065456.08,
+   1136329.05
   ]
  ],
  "open": [
@@ -173,90 +178,90 @@
    "entered": "2026-11-02",
    "entry_price": 1398.9,
    "quantity": 71,
-   "exit_price": 1662.17,
-   "pnl": 18437.02,
-   "pnl_if_sold_now": 18437.02
+   "exit_price": 1651.37,
+   "pnl": 17671.4,
+   "pnl_if_sold_now": 17671.4
   },
   {
    "stock": "BHARTIARTL",
    "entered": "2026-11-03",
    "entry_price": 2001.0,
    "quantity": 49,
-   "exit_price": 2047.98,
-   "pnl": 2066.5,
-   "pnl_if_sold_now": 2066.5
+   "exit_price": 2053.97,
+   "pnl": 2360.05,
+   "pnl_if_sold_now": 2360.05
   },
   {
    "stock": "PHOENIXLTD",
    "entered": "2026-11-03",
    "entry_price": 2028.01,
    "quantity": 49,
-   "exit_price": 2251.87,
-   "pnl": 10721.92,
-   "pnl_if_sold_now": 10721.92
+   "exit_price": 2198.9,
+   "pnl": 8128.91,
+   "pnl_if_sold_now": 8128.91
   },
   {
    "stock": "GAIL",
    "entered": "2026-11-04",
    "entry_price": 181.19,
    "quantity": 551,
-   "exit_price": 192.18,
-   "pnl": 5814.16,
-   "pnl_if_sold_now": 5814.16
+   "exit_price": 196.31,
+   "pnl": 8086.29,
+   "pnl_if_sold_now": 8086.29
   },
   {
    "stock": "LGEINDIA",
    "entered": "2026-11-04",
    "entry_price": 1691.15,
    "quantity": 59,
-   "exit_price": 1754.92,
-   "pnl": 3522.18,
-   "pnl_if_sold_now": 3522.18
+   "exit_price": 1732.33,
+   "pnl": 2190.84,
+   "pnl_if_sold_now": 2190.84
   },
   {
    "stock": "GLENMARK",
    "entered": "2026-11-05",
    "entry_price": 2539.27,
    "quantity": 39,
-   "exit_price": 3014.09,
-   "pnl": 18263.82,
-   "pnl_if_sold_now": 18263.82
+   "exit_price": 2975.51,
+   "pnl": 16760.74,
+   "pnl_if_sold_now": 16760.74
   },
   {
    "stock": "ABCAPITAL",
    "entered": "2026-11-06",
    "entry_price": 394.25,
    "quantity": 253,
-   "exit_price": 420.79,
-   "pnl": 6471.61,
-   "pnl_if_sold_now": 6471.61
+   "exit_price": 413.79,
+   "pnl": 4703.33,
+   "pnl_if_sold_now": 4703.33
   },
   {
    "stock": "TITAN",
    "entered": "2026-11-06",
    "entry_price": 4802.3,
    "quantity": 20,
-   "exit_price": 4572.71,
-   "pnl": -4815.45,
-   "pnl_if_sold_now": -4815.45
+   "exit_price": 4666.07,
+   "pnl": -2950.32,
+   "pnl_if_sold_now": -2950.32
   },
   {
    "stock": "KALYANKJIL",
    "entered": "2026-11-09",
    "entry_price": 595.3,
    "quantity": 167,
-   "exit_price": 677.16,
-   "pnl": 13421.14,
-   "pnl_if_sold_now": 13421.14
+   "exit_price": 688.66,
+   "pnl": 15338.69,
+   "pnl_if_sold_now": 15338.69
   },
   {
    "stock": "BANKBARODA",
    "entered": "2026-11-23",
    "entry_price": 289.04,
    "quantity": 345,
-   "exit_price": 288.86,
-   "pnl": -301.74,
-   "pnl_if_sold_now": -301.74
+   "exit_price": 292.2,
+   "pnl": 852.24,
+   "pnl_if_sold_now": 852.24
   }
  ],
  "closed": [
@@ -285,91 +290,91 @@
    "what": "ICICIBANK",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 18.563,
-   "pnl": 18437.02,
+   "return_pct": 17.792,
+   "pnl": 17671.4,
    "bought_at": 1398.9,
-   "last": 1662.17
+   "last": 1651.37
   },
   {
    "what": "BHARTIARTL",
    "opened": "2026-11-03",
    "closed": null,
-   "return_pct": 2.108,
-   "pnl": 2066.5,
+   "return_pct": 2.407,
+   "pnl": 2360.05,
    "bought_at": 2001.0,
-   "last": 2047.98
+   "last": 2053.97
   },
   {
    "what": "PHOENIXLTD",
    "opened": "2026-11-03",
    "closed": null,
-   "return_pct": 10.79,
-   "pnl": 10721.92,
+   "return_pct": 8.18,
+   "pnl": 8128.91,
    "bought_at": 2028.01,
-   "last": 2251.87
+   "last": 2198.9
   },
   {
    "what": "GAIL",
    "opened": "2026-11-04",
    "closed": null,
-   "return_pct": 5.824,
-   "pnl": 5814.16,
+   "return_pct": 8.1,
+   "pnl": 8086.29,
    "bought_at": 181.19,
-   "last": 192.18
+   "last": 196.31
   },
   {
    "what": "LGEINDIA",
    "opened": "2026-11-04",
    "closed": null,
-   "return_pct": 3.53,
-   "pnl": 3522.18,
+   "return_pct": 2.196,
+   "pnl": 2190.84,
    "bought_at": 1691.15,
-   "last": 1754.92
+   "last": 1732.33
   },
   {
    "what": "GLENMARK",
    "opened": "2026-11-05",
    "closed": null,
-   "return_pct": 18.442,
-   "pnl": 18263.82,
+   "return_pct": 16.925,
+   "pnl": 16760.74,
    "bought_at": 2539.27,
-   "last": 3014.09
+   "last": 2975.51
   },
   {
    "what": "ABCAPITAL",
    "opened": "2026-11-06",
    "closed": null,
-   "return_pct": 6.488,
-   "pnl": 6471.61,
+   "return_pct": 4.715,
+   "pnl": 4703.33,
    "bought_at": 394.25,
-   "last": 420.79
+   "last": 413.79
   },
   {
    "what": "TITAN",
    "opened": "2026-11-06",
    "closed": null,
-   "return_pct": -5.014,
-   "pnl": -4815.45,
+   "return_pct": -3.072,
+   "pnl": -2950.32,
    "bought_at": 4802.3,
-   "last": 4572.71
+   "last": 4666.07
   },
   {
    "what": "KALYANKJIL",
    "opened": "2026-11-09",
    "closed": null,
-   "return_pct": 13.5,
-   "pnl": 13421.14,
+   "return_pct": 15.429,
+   "pnl": 15338.69,
    "bought_at": 595.3,
-   "last": 677.16
+   "last": 688.66
   },
   {
    "what": "BANKBARODA",
    "opened": "2026-11-23",
    "closed": null,
-   "return_pct": -0.303,
-   "pnl": -301.74,
+   "return_pct": 0.855,
+   "pnl": 852.24,
    "bought_at": 289.04,
-   "last": 288.86
+   "last": 292.2
   }
  ]
 }
