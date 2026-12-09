@@ -1,28 +1,28 @@
 {
- "sessions": 36,
+ "sessions": 37,
  "first": "2026-10-14",
- "last": "2026-12-07",
+ "last": "2026-12-08",
  "no_file": [
   "2026-10-20",
   "2026-11-10",
   "2026-11-24",
-  "2026-12-08"
+  "2026-12-09"
  ],
  "added_sessions": [],
- "filled": 47,
+ "filled": 200,
  "filled_examples": [
-  "360ONE.NS 2026-12-07",
-  "ATGL.NS 2026-12-07",
-  "AUBANK.NS 2026-12-07",
-  "BLUESTARCO.NS 2026-12-07",
-  "BRITANNIA.NS 2026-12-07",
-  "CHOLAFIN.NS 2026-12-07",
-  "COROMANDEL.NS 2026-12-07",
-  "CUMMINSIND.NS 2026-12-07",
-  "DABUR.NS 2026-12-07",
-  "DIXON.NS 2026-12-07"
+  "360ONE.NS 2026-12-08",
+  "ABB.NS 2026-12-08",
+  "ABCAPITAL.NS 2026-12-08",
+  "ADANIENSOL.NS 2026-12-08",
+  "ADANIENT.NS 2026-12-08",
+  "ADANIGREEN.NS 2026-12-08",
+  "ADANIPORTS.NS 2026-12-08",
+  "ADANIPOWER.NS 2026-12-08",
+  "ALKEM.NS 2026-12-08",
+  "AMBUJACEM.NS 2026-12-08"
  ],
- "compared": 7225,
+ "compared": 7274,
  "disagree": [
   {
    "ticker": "TECHM.NS",
