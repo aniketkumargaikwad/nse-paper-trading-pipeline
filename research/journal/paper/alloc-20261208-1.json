@@ -4,13 +4,101 @@
  "title": "Midcap150 Momentum 50, vol 20% + own 100-day + NIFTY 50 200-day market filter, weekly (AI, 2026-12-08)",
  "training": "1.68% a month (20.9% a year against NIFTY 50's 12.1%), worst fall 19%, luck test t = 3.9 - on NSE's own index histories 2006-04-10 to 2025-12-08, 2008 included, fund fee charged; exam year -0.7% against NIFTY 50's +1.4%",
  "start": "2026-12-09",
- "as_of": "2026-12-08",
- "complete_through": null,
+ "as_of": "2026-12-09",
+ "complete_through": "2026-12-09",
  "capital": 500000.0,
- "value": 500000.0,
+ "value": 499000.0,
  "nifty_hold": 500000.0,
- "state": "not started",
- "equity": [],
- "open": [],
- "closed": []
+ "state": "running",
+ "equity": [
+  [
+   "2026-12-09",
+   499000.0,
+   500000.0
+  ]
+ ],
+ "open": [
+  {
+   "holding": "NIFTY MIDCAP150 MOMENTUM 50",
+   "share": "100%"
+  },
+  {
+   "holding": "cash (6% a year)",
+   "share": "0%"
+  }
+ ],
+ "closed": [
+  {
+   "decided": "2026-12-08",
+   "filled": "2026-12-09",
+   "action": "part 1: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  },
+  {
+   "decided": "2026-12-08",
+   "filled": "2026-12-09",
+   "action": "part 2: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  },
+  {
+   "decided": "2026-12-08",
+   "filled": "2026-12-09",
+   "action": "part 3: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  },
+  {
+   "decided": "2026-12-08",
+   "filled": "2026-12-09",
+   "action": "part 4: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  },
+  {
+   "decided": "2026-12-08",
+   "filled": "2026-12-09",
+   "action": "part 5: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  }
+ ],
+ "round_trips": [
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-12-09",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -199.6,
+   "bought_at": 80022.66,
+   "last": 80022.66
+  },
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-12-09",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -199.6,
+   "bought_at": 80022.66,
+   "last": 80022.66
+  },
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-12-09",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -199.6,
+   "bought_at": 80022.66,
+   "last": 80022.66
+  },
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-12-09",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -199.6,
+   "bought_at": 80022.66,
+   "last": 80022.66
+  },
+  {
+   "what": "NIFTY MIDCAP150 MOMENTUM 50",
+   "opened": "2026-12-09",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -199.6,
+   "bought_at": 80022.66,
+   "last": 80022.66
+  }
+ ]
 }
