@@ -1,28 +1,28 @@
 {
- "sessions": 38,
+ "sessions": 39,
  "first": "2026-10-14",
- "last": "2026-12-09",
+ "last": "2026-12-10",
  "no_file": [
   "2026-10-20",
   "2026-11-10",
   "2026-11-24",
-  "2026-12-10"
+  "2026-12-11"
  ],
  "added_sessions": [],
- "filled": 57,
+ "filled": 46,
  "filled_examples": [
-  "ABCAPITAL.NS 2026-12-09",
-  "ALKEM.NS 2026-12-09",
-  "APOLLOHOSP.NS 2026-12-09",
-  "AUBANK.NS 2026-12-09",
-  "AUROPHARMA.NS 2026-12-09",
-  "AXISBANK.NS 2026-12-09",
-  "BAJAJ-AUTO.NS 2026-12-09",
-  "BAJAJFINSV.NS 2026-12-09",
-  "BAJAJHLDNG.NS 2026-12-09",
-  "BHARTIARTL.NS 2026-12-09"
+  "360ONE.NS 2026-12-10",
+  "APOLLOHOSP.NS 2026-12-10",
+  "ASTRAL.NS 2026-12-10",
+  "AUROPHARMA.NS 2026-12-10",
+  "BAJAJ-AUTO.NS 2026-12-10",
+  "BAJAJFINSV.NS 2026-12-10",
+  "BAJAJHLDNG.NS 2026-12-10",
+  "BAJFINANCE.NS 2026-12-10",
+  "BHARATFORG.NS 2026-12-10",
+  "BLUESTARCO.NS 2026-12-10"
  ],
- "compared": 7619,
+ "compared": 7832,
  "disagree": [
   {
    "ticker": "TECHM.NS",

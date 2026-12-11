@@ -4,11 +4,11 @@
  "title": "Midcap150 Momentum 50, vol target 25% + own 100-day average, weekly (AI, 2026-11-24)",
  "training": "1.77% a month (21.9% a year against NIFTY 50's 12.2%), worst fall 22%, luck test t = 3.94 - on NSE's own index histories 2006-04-10 to 2025-11-21, 2008 included, fund fee charged; exam year -9.8% against NIFTY 50's -1.4% - FAILED: 8.4 points behind NIFTY 50 in the exam year (limit 5)",
  "start": "2026-11-25",
- "as_of": "2026-12-09",
- "complete_through": "2026-12-09",
+ "as_of": "2026-12-10",
+ "complete_through": "2026-12-10",
  "capital": 500000.0,
- "value": 505215.56,
- "nifty_hold": 502791.21,
+ "value": 502011.38,
+ "nifty_hold": 498067.33,
  "state": "running",
  "equity": [
   [
@@ -65,6 +65,11 @@
    "2026-12-09",
    505215.56,
    502791.21
+  ],
+  [
+   "2026-12-10",
+   502011.38,
+   498067.33
   ]
  ],
  "open": [
@@ -109,46 +114,46 @@
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-11-30",
    "closed": null,
-   "return_pct": 0.305,
-   "pnl": 305.19,
+   "return_pct": -0.33,
+   "pnl": -330.42,
    "bought_at": 79620.52,
-   "last": 80022.66
+   "last": 79516.78
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 0.711,
-   "pnl": 710.61,
+   "return_pct": 0.073,
+   "pnl": 73.11,
    "bought_at": 79300.16,
-   "last": 80022.66
+   "last": 79516.78
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-02",
    "closed": null,
-   "return_pct": 1.606,
-   "pnl": 1599.03,
+   "return_pct": 0.963,
+   "pnl": 958.33,
    "bought_at": 78602.89,
-   "last": 80022.66
+   "last": 79516.78
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-03",
    "closed": null,
-   "return_pct": 0.983,
-   "pnl": 981.87,
+   "return_pct": 0.343,
+   "pnl": 342.98,
    "bought_at": 79087.03,
-   "last": 80022.66
+   "last": 79516.78
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-04",
    "closed": null,
-   "return_pct": 1.13,
-   "pnl": 1127.07,
+   "return_pct": 0.49,
+   "pnl": 488.24,
    "bought_at": 78972.21,
-   "last": 80022.66
+   "last": 79516.78
   }
  ]
 }
