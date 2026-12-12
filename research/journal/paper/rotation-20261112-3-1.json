@@ -4,11 +4,11 @@
  "title": "12-0 momentum, 20 stocks, slower NIFTY 300-day cash filter (AI, 2026-11-12)",
  "training": "+5.12% a year over the paper-traded momentum rule on the same stocks (luck test t = 1.87), worst fall 30%; exam year not opened - on today's stock list, so flattered by hindsight",
  "start": "2026-11-13",
- "as_of": "2026-12-10",
- "complete_through": "2026-12-10",
+ "as_of": "2026-12-11",
+ "complete_through": "2026-12-11",
  "capital": 500000.0,
- "value": 499965.57,
- "nifty_hold": 511436.95,
+ "value": 499366.66,
+ "nifty_hold": 515460.76,
  "state": "running",
  "equity": [
   [
@@ -105,6 +105,11 @@
    "2026-12-10",
    499965.57,
    511436.95
+  ],
+  [
+   "2026-12-11",
+   499366.66,
+   515460.76
   ]
  ],
  "open": [
@@ -202,181 +207,181 @@
    "what": "LAURUSLABS",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 8.56,
-   "pnl": 2135.81,
+   "return_pct": 7.925,
+   "pnl": 1977.36,
    "bought_at": 2519.3,
-   "last": 2740.0
+   "last": 2724.0
   },
   {
    "what": "MCX",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 2.557,
-   "pnl": 637.94,
+   "return_pct": 2.72,
+   "pnl": 678.59,
    "bought_at": 3990.0,
-   "last": 4100.0
+   "last": 4106.5
   },
   {
    "what": "DIVISLAB",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 4.737,
-   "pnl": 1181.77,
+   "return_pct": 4.638,
+   "pnl": 1157.09,
    "bought_at": 12134.0,
-   "last": 12733.0
+   "last": 12721.0
   },
   {
    "what": "LENSKART",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -2.115,
-   "pnl": -527.67,
+   "return_pct": -1.895,
+   "pnl": -472.87,
    "bought_at": 728.5,
-   "last": 714.55
+   "last": 716.15
   },
   {
    "what": "GVT&D",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -2.986,
-   "pnl": -744.92,
+   "return_pct": -6.912,
+   "pnl": -1724.43,
    "bought_at": 4455.0,
-   "last": 4330.9
+   "last": 4156.0
   },
   {
    "what": "AUROPHARMA",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 0.513,
-   "pnl": 127.92,
+   "return_pct": 2.451,
+   "pnl": 611.54,
    "bought_at": 1852.1,
-   "last": 1865.3
+   "last": 1901.2
   },
   {
    "what": "SOLARINDS",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -0.99,
-   "pnl": -246.89,
+   "return_pct": -1.384,
+   "pnl": -345.38,
    "bought_at": 20265.0,
-   "last": 20105.0
+   "last": 20025.0
   },
   {
    "what": "RADICO",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 1.583,
-   "pnl": 395.05,
+   "return_pct": 0.94,
+   "pnl": 234.44,
    "bought_at": 4598.0,
-   "last": 4680.0
+   "last": 4650.4
   },
   {
    "what": "BHEL",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -4.02,
-   "pnl": -1002.96,
+   "return_pct": -3.023,
+   "pnl": -754.21,
    "bought_at": 446.35,
-   "last": 429.3
+   "last": 433.75
   },
   {
    "what": "MOTHERSON",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -0.934,
-   "pnl": -233.02,
+   "return_pct": 1.623,
+   "pnl": 404.91,
    "bought_at": 166.22,
-   "last": 165.0
+   "last": 169.25
   },
   {
    "what": "BOSCHLTD",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 5.413,
-   "pnl": 1350.64,
+   "return_pct": 5.562,
+   "pnl": 1387.74,
    "bought_at": 53800.0,
-   "last": 56820.0
+   "last": 56900.0
   },
   {
    "what": "FEDERALBNK",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -3.23,
-   "pnl": -805.96,
+   "return_pct": -4.911,
+   "pnl": -1225.23,
    "bought_at": 363.0,
-   "last": 352.0
+   "last": 345.9
   },
   {
    "what": "POWERINDIA",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -5.027,
-   "pnl": -1254.12,
+   "return_pct": -8.345,
+   "pnl": -2082.03,
    "bought_at": 33150.0,
-   "last": 31550.0
+   "last": 30450.0
   },
   {
    "what": "UNIONBANK",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -1.094,
-   "pnl": -272.99,
+   "return_pct": -1.363,
+   "pnl": -340.03,
    "bought_at": 215.85,
-   "last": 213.92
+   "last": 213.34
   },
   {
    "what": "ABB",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 0.876,
-   "pnl": 218.64,
+   "return_pct": -0.159,
+   "pnl": -39.7,
    "bought_at": 7340.0,
-   "last": 7419.0
+   "last": 7343.0
   },
   {
    "what": "GLENMARK",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 2.373,
-   "pnl": 592.04,
+   "return_pct": 3.388,
+   "pnl": 845.39,
    "bought_at": 2915.0,
-   "last": 2990.0
+   "last": 3019.6
   },
   {
    "what": "GROWW",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 3.527,
-   "pnl": 879.87,
+   "return_pct": 4.422,
+   "pnl": 1103.19,
    "bought_at": 225.68,
-   "last": 234.09
+   "last": 236.11
   },
   {
    "what": "TORNTPHARM",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -2.291,
-   "pnl": -571.54,
+   "return_pct": -1.817,
+   "pnl": -453.43,
    "bought_at": 5070.0,
-   "last": 4964.0
+   "last": 4988.0
   },
   {
    "what": "BSE",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -1.205,
-   "pnl": -300.62,
+   "return_pct": -0.077,
+   "pnl": -19.32,
    "bought_at": 4080.0,
-   "last": 4039.0
+   "last": 4085.0
   },
   {
    "what": "PAYTM",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -6.378,
-   "pnl": -1591.41,
+   "return_pct": -6.312,
+   "pnl": -1574.93,
    "bought_at": 1816.0,
-   "last": 1703.8
+   "last": 1705.0
   }
  ]
 }
