@@ -4,11 +4,11 @@
  "title": "Midcap150 Momentum 50, vol target 30% + own 150-day average, weekly (AI, 2026-11-17)",
  "training": "1.64% a month (19.8% a year against NIFTY 50's 12.2%), worst fall 29%, luck test t = 3.03 - on NSE's own index histories 2006-04-10 to 2025-11-17, 2008 included, fund fee charged; exam year not opened (only the day's best passer is examined)",
  "start": "2026-11-18",
- "as_of": "2026-12-15",
- "complete_through": "2026-12-15",
+ "as_of": "2026-12-16",
+ "complete_through": "2026-12-16",
  "capital": 500000.0,
- "value": 509101.34,
- "nifty_hold": 513332.16,
+ "value": 504270.45,
+ "nifty_hold": 508696.05,
  "state": "running",
  "equity": [
   [
@@ -105,6 +105,11 @@
    "2026-12-15",
    509101.34,
    513332.16
+  ],
+  [
+   "2026-12-16",
+   504270.45,
+   508696.05
   ]
  ],
  "open": [
@@ -114,7 +119,7 @@
   },
   {
    "holding": "cash (6% a year)",
-   "share": "-0%"
+   "share": "0%"
   }
  ],
  "closed": [
@@ -187,46 +192,46 @@
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-11-18",
    "closed": null,
-   "return_pct": 2.996,
-   "pnl": 2989.67,
+   "return_pct": 2.019,
+   "pnl": 2014.5,
    "bought_at": 77087.61,
-   "last": 79551.07
+   "last": 78797.83
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-11-18",
    "closed": null,
-   "return_pct": 2.996,
-   "pnl": 2989.67,
+   "return_pct": 2.019,
+   "pnl": 2014.5,
    "bought_at": 77087.61,
-   "last": 79551.07
+   "last": 78797.83
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-11-18",
    "closed": null,
-   "return_pct": 2.996,
-   "pnl": 2989.67,
+   "return_pct": 2.019,
+   "pnl": 2014.5,
    "bought_at": 77087.61,
-   "last": 79551.07
+   "last": 78797.83
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 0.116,
-   "pnl": 118.02,
+   "return_pct": -0.833,
+   "pnl": -845.02,
    "bought_at": 79300.16,
-   "last": 79551.07
+   "last": 78797.83
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-02",
    "closed": null,
-   "return_pct": 1.006,
-   "pnl": 1012.67,
+   "return_pct": 0.048,
+   "pnl": 48.31,
    "bought_at": 78602.89,
-   "last": 79551.07
+   "last": 78797.83
   }
  ]
 }

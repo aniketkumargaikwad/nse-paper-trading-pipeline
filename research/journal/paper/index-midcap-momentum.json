@@ -4,11 +4,11 @@
  "title": "Midcap150 Momentum 50 + the cash rule",
  "training": "23.7% a year 2009-Oct 2025 with the cash rule (27.3% just holding, luck test t = 3.9), worst fall 32%; 29.9% a year 2021-Oct 2025; -44% in 2008 even with the rule - NSE's real index, its early years back-calculated",
  "start": "2026-10-21",
- "as_of": "2026-12-15",
- "complete_through": "2026-12-15",
+ "as_of": "2026-12-16",
+ "complete_through": "2026-12-16",
  "capital": 500000.0,
- "value": 503863.78,
- "nifty_hold": 568045.72,
+ "value": 499092.88,
+ "nifty_hold": 562915.47,
  "state": "running",
  "equity": [
   [
@@ -205,6 +205,11 @@
    "2026-12-15",
    503863.78,
    568045.72
+  ],
+  [
+   "2026-12-16",
+   499092.88,
+   562915.47
   ]
  ],
  "open": [
@@ -224,10 +229,10 @@
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 0.116,
-   "pnl": 584.67,
+   "return_pct": -0.833,
+   "pnl": -4186.23,
    "bought_at": 79300.16,
-   "last": 79551.07
+   "last": 78797.83
   }
  ]
 }
