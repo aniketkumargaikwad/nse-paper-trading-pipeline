@@ -5,12 +5,24 @@
  "no_file": [
   "2026-10-20",
   "2026-11-10",
-  "2026-11-24"
+  "2026-11-24",
+  "2026-12-16"
  ],
  "added_sessions": [],
- "filled": 0,
- "filled_examples": [],
- "compared": 8484,
+ "filled": 64,
+ "filled_examples": [
+  "360ONE.NS 2026-12-15",
+  "ABB.NS 2026-12-15",
+  "ABCAPITAL.NS 2026-12-15",
+  "ADANIENSOL.NS 2026-12-15",
+  "ALKEM.NS 2026-12-15",
+  "APLAPOLLO.NS 2026-12-15",
+  "ASIANPAINT.NS 2026-12-15",
+  "ASTRAL.NS 2026-12-15",
+  "ATGL.NS 2026-12-15",
+  "AUBANK.NS 2026-12-15"
+ ],
+ "compared": 8420,
  "disagree": [
   {
    "ticker": "TECHM.NS",
