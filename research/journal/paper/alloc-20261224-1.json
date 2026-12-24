@@ -1,0 +1,16 @@
+{
+ "key": "alloc-20261224-1",
+ "kind": "alloc",
+ "title": "Mid Mom 50, Mom 30 fallback, own 100-day, vol 20%, NIFTY 200-day filter (AI, 2026-12-24)",
+ "training": "1.69% a month (20.9% a year against NIFTY 50's 12.1%), worst fall 20%, luck test t = 3.85 - on NSE's own index histories 2006-04-10 to 2025-12-23, 2008 included, fund fee charged; exam year -3.2% against NIFTY 50's -1.4%",
+ "start": "2026-12-25",
+ "as_of": "2026-12-24",
+ "complete_through": null,
+ "capital": 500000.0,
+ "value": 500000.0,
+ "nifty_hold": 500000.0,
+ "state": "not started",
+ "equity": [],
+ "open": [],
+ "closed": []
+}

@@ -4,11 +4,11 @@
  "title": "Midcap150 Momentum 50, falling back to NIFTY200 Momentum 30, own 100-day, vol 25% (AI, 2026-12-16)",
  "training": "1.77% a month (21.9% a year against NIFTY 50's 12.1%), worst fall 22%, luck test t = 3.89 - on NSE's own index histories 2006-04-10 to 2025-12-15, 2008 included, fund fee charged; exam year -7.2% against NIFTY 50's +1.2% - FAILED: 8.4 points behind NIFTY 50 in the exam year (limit 5)",
  "start": "2026-12-17",
- "as_of": "2026-12-22",
- "complete_through": "2026-12-22",
+ "as_of": "2026-12-24",
+ "complete_through": "2026-12-24",
  "capital": 500000.0,
- "value": 495700.82,
- "nifty_hold": 496199.25,
+ "value": 494388.88,
+ "nifty_hold": 492598.9,
  "state": "running",
  "equity": [
   [
@@ -30,6 +30,16 @@
    "2026-12-22",
    495700.82,
    496199.25
+  ],
+  [
+   "2026-12-23",
+   497926.37,
+   497383.69
+  ],
+  [
+   "2026-12-24",
+   494388.88,
+   492598.9
   ]
  ],
  "open": [
@@ -74,46 +84,46 @@
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-17",
    "closed": null,
-   "return_pct": -0.851,
-   "pnl": -849.22,
+   "return_pct": -1.11,
+   "pnl": -1107.56,
    "bought_at": 79599.68,
-   "last": 79081.55
+   "last": 78875.5
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-17",
    "closed": null,
-   "return_pct": -0.851,
-   "pnl": -849.22,
+   "return_pct": -1.11,
+   "pnl": -1107.56,
    "bought_at": 79599.68,
-   "last": 79081.55
+   "last": 78875.5
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-17",
    "closed": null,
-   "return_pct": -0.851,
-   "pnl": -849.22,
+   "return_pct": -1.11,
+   "pnl": -1107.56,
    "bought_at": 79599.68,
-   "last": 79081.55
+   "last": 78875.5
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-17",
    "closed": null,
-   "return_pct": -0.851,
-   "pnl": -849.22,
+   "return_pct": -1.11,
+   "pnl": -1107.56,
    "bought_at": 79599.68,
-   "last": 79081.55
+   "last": 78875.5
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-17",
    "closed": null,
-   "return_pct": -0.851,
-   "pnl": -849.22,
+   "return_pct": -1.11,
+   "pnl": -1107.56,
    "bought_at": 79599.68,
-   "last": 79081.55
+   "last": 78875.5
   }
  ]
 }
