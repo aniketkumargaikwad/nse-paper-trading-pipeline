@@ -32,6 +32,10 @@ and listed its tools as `[]`. Told to run `ls` and quote a line from
 research/journal/, it returned nothing from the repository - one turn, no
 permission denials, no error.
 
+Repeated on 2026-12-24 for 2.1.358 and claude-opus-5-6, on the owner's PC (not
+yet on a runner): same results - it answered, parsed, listed its tools as `[]`,
+and told to run `ls` and quote a journal file it replied CANNOT in one turn.
+
 The schema text goes on STDIN, never in the `-p` argument. On Windows the CLI
 is a `claude.CMD` shim, so every argument passes through cmd.exe, and an
 argument full of braces and quotes comes out re-split: the prompt still
@@ -44,17 +48,20 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from collections.abc import Callable
+from datetime import datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 TIMEOUT_SECONDS = 900
-# The owner's choice (25 Sep 2026): the newest Opus, named exactly. Not the
-# alias `opus`: an alias means whatever the PINNED CLI thinks the latest Opus
-# is, so it only moves when .github/workflows/research.yml bumps the CLI -
-# and 2.1.251 did not know this model at all (it logged `unrecognized_model`).
-MODEL = "claude-opus-5-5"
+# The owner's choice (25 Sep 2026; 5.6 since 24 Dec 2026): the newest Opus,
+# named exactly. Not the alias `opus`: an alias means whatever the PINNED CLI
+# thinks the latest Opus is, so it only moves when the workflows bump the CLI.
+# Bump both together: 2.1.282, the pin before 2.1.358, does not list 5.6.
+MODEL = "claude-opus-5-6"
 # With no tools there is nothing to iterate on, so one turn is the answer.
 # The second is headroom for a turn spent on a preamble.
 MAX_TURNS = 2
@@ -92,6 +99,49 @@ class BrainError(RuntimeError):
 
 class BrainStopped(RuntimeError):
     """The day cannot continue: usage limit, or no valid credential."""
+
+
+class UsageLimit(BrainStopped):
+    """The plan's allowance is used up. `resets_at` is when Claude said it returns, if it did."""
+
+    def __init__(self, said: str, resets_at: datetime | None = None) -> None:
+        super().__init__(said)
+        self.resets_at = resets_at
+
+
+# How the CLI says it, measured on GitHub on 18, 21 and 23 Dec 2026:
+#   You've hit your session limit · resets 1:50pm (UTC)
+#   You've hit your weekly limit · resets 3am (UTC)
+# None of _STOP_MARKERS match that, so all three days read it as a garbled answer, asked
+# twice more and gave up. Anchored to the START of the reply: a strategy that talks about
+# a loss limit is an answer, not a refusal.
+_LIMIT = re.compile(r"\s*you(?:'|\u2019)?(?:ve| have) hit your [\w\- ]*limit", re.IGNORECASE)
+_RESETS = re.compile(r"resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap])m\s*\(([\w/+\-]+)\)", re.IGNORECASE)
+# A reset this recently past is the one meant, not tomorrow's.
+_JUST_PASSED = timedelta(minutes=15)
+
+
+def resets_at(said: str, now: datetime) -> datetime | None:
+    """When a limit message says the allowance returns, in UTC.
+
+    None when it gives no time this can read - a reset days away is worded with a date -
+    because a wrong guess would leave the job waiting for nothing.
+    """
+    found = _RESETS.search(said)
+    if not found:
+        return None
+    hour, minute, half, zone = int(found[1]), int(found[2] or 0), found[3].lower(), found[4]
+    if not 1 <= hour <= 12 or minute > 59:
+        return None
+    try:
+        tz = timezone.utc if zone.upper() == "UTC" else ZoneInfo(zone)
+    except (KeyError, ValueError, OSError):
+        return None
+    local = now.astimezone(tz)
+    at = local.replace(hour=hour % 12 + (12 if half == "p" else 0), minute=minute, second=0, microsecond=0)
+    if at < local - _JUST_PASSED:
+        at += timedelta(days=1)
+    return at.astimezone(timezone.utc)
 
 
 def _said(stdout: str) -> str:
@@ -185,6 +235,10 @@ class Claude:
         )
         stdout = (completed.stdout or "").strip()
         stderr = (completed.stderr or "").strip()
+
+        refusal = _said(stdout) or stderr
+        if _LIMIT.match(refusal):
+            raise UsageLimit(refusal, resets_at(refusal, datetime.now(timezone.utc)))
 
         lowered = f"{stdout}\n{stderr}".lower()
         if any(marker in lowered for marker in _STOP_MARKERS):

@@ -30,13 +30,14 @@ import json
 import os
 import subprocess
 import sys
+import time
 from collections.abc import Mapping, Sequence
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 from config import IST, UTC, get_settings, use_utf8_stdout
-from research.brain import MODEL, BrainError, BrainStopped
+from research.brain import MODEL, BrainError, BrainStopped, UsageLimit
 from research.evaluate import (
     _PENDING,
     _rupees,
@@ -51,6 +52,13 @@ from research.evaluate import (
 # is asked for in words rather than enforced by the CLI (see research.brain),
 # so a stray sentence around the JSON is possible, and cheap to re-ask.
 BRAIN_ATTEMPTS = 3
+
+# How long one day may wait, in all, for Claude's allowance to come back. The session
+# allowance returns within five hours; on 21 and 23 Dec 2026 it was 1.6 and 3.1 hours away.
+# The jobs are cut off at 330 minutes and a day takes 5 to 20, so this leaves ample room.
+# Past it the day stops, and a day that tested nothing fails, so the watchdog runs it again.
+MAX_LIMIT_WAIT = timedelta(hours=3, minutes=30)
+LIMIT_MARGIN = timedelta(minutes=2)
 
 # How much history the prompt builder is given. Thirty days of notes is what
 # design §4 asks for; the idea index goes wider because its lines are short
@@ -191,6 +199,21 @@ class OpusBrain:
     ) -> None:
         self._claude, self._formats, self._echo = claude, formats, echo
         self._atlas = list(atlas)
+        self._waited = timedelta(0)
+
+    def _wait_for_allowance(self, limit: UsageLimit) -> None:
+        """Sleep until the allowance returns, or raise `limit` again when that is too far off."""
+        now = datetime.now(UTC)
+        if limit.resets_at is None:
+            raise limit
+        wait = max(limit.resets_at - now, timedelta(0)) + LIMIT_MARGIN
+        if self._waited + wait > MAX_LIMIT_WAIT:
+            raise limit
+        self._waited += wait
+        self._echo(f"  Claude's allowance is used up; waiting {wait.total_seconds() / 60:.0f} minutes, "
+                   f"until {(now + wait):%H:%M} UTC")
+        sys.stdout.flush()
+        time.sleep(wait.total_seconds())
 
     def _ask(self, prompt: str, schema: dict[str, Any], instruction: str) -> dict[str, Any]:
         """Ask once, and again if the reply cannot be read.
@@ -199,14 +222,21 @@ class OpusBrain:
         row is the day being over: raised as a stop so the versions already
         finished are kept and the locked year is still opened, rather than as
         a crash that would throw the morning away.
+
+        A used-up allowance is neither: it is waited for (see MAX_LIMIT_WAIT)
+        and costs no attempt, because Claude never saw the question.
         """
         last: BrainError | None = None
-        for attempt in range(1, BRAIN_ATTEMPTS + 1):
+        attempt = 1
+        while attempt <= BRAIN_ATTEMPTS:
             try:
                 return self._claude.ask(prompt, schema, instruction=instruction)
+            except UsageLimit as limit:
+                self._wait_for_allowance(limit)
             except BrainError as exc:
                 last = exc
                 self._echo(f"  unreadable reply ({attempt}/{BRAIN_ATTEMPTS}): {str(exc)[:160]}")
+                attempt += 1
         raise BrainStopped(f"Claude's reply could not be read {BRAIN_ATTEMPTS} times: {last}")
 
     def propose(self, *, notes, ideas_tried, previous, change_hint, error) -> dict[str, Any]:

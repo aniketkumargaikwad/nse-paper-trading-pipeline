@@ -378,3 +378,21 @@ def test_a_failure_while_paper_trading_a_pass_is_reported_not_raised():
 
     said = promote_each([SimpleNamespace(idea_no=1, version_no=1)], boom)
     assert said.startswith("v1.1 could NOT be added to paper trading")
+
+
+def test_a_day_claude_refused_fails_the_job_and_saves_nothing(tmp_path, monkeypatch, capsys):
+    """21 and 23 Dec 2026 (options): the allowance was gone, and the empty day ended green."""
+    import research.brain as brain
+
+    class Refusing:
+        def propose(self, **kw):
+            raise brain.UsageLimit("You've hit your weekly limit")
+
+    levels().to_parquet(tmp_path / "levels.parquet")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(ad, "LEVELS", tmp_path / "levels.parquet")
+    monkeypatch.setattr(ad, "AllocBrain", lambda *a, **k: Refusing())
+    monkeypatch.setattr(brain, "Claude", lambda: None)
+    assert ad.main(["--skip-download"]) == 1
+    assert "NOT RUN: Claude stopped the day" in capsys.readouterr().out
+    assert not (tmp_path / "research").exists()

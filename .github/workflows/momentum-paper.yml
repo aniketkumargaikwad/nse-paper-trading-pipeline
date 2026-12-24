@@ -27,7 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # The branch's newest commit, not the one this run was started for: a re-run would
+      # otherwise start from the old copy and conflict with what its first attempt saved.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -50,7 +54,7 @@ jobs:
           git add research/journal/momentum/paper.json
           git -c user.name="momentum paper" -c user.email=noreply@anthropic.com \
             commit -m "docs(research): momentum paper account $(date -u +%F)" || exit 0
-          git pull --rebase -q && git push
+          python scripts/push_results.py
 
       # A crash used to be silent: from 24 Oct to 7 Nov 2026 every research day failed and
       # nothing reached Telegram (scripts/alert_failure.py). Keep this the LAST step.

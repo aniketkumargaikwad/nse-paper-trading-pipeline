@@ -203,6 +203,9 @@ def message(day: date, outcome: Any, final: Any, pick: Any, exam: dict[str, Any]
                    f"{exam['avg_holding_month_pct']:+.2f}% - "
                    + ("it beat holding." if exam["beat_holding"] else "it did NOT beat holding.")
                    + (f" Paper-traded: {promoted}" if promoted else ""))
+    elif outcome.never_ran:
+        verdict = ("NOT RUN: Claude stopped the day before anything was tested. "
+                   "A day like this is tried once more by itself.")
     elif not [v for v in outcome.versions if v.valid]:
         verdict = "NOTHING TESTED: no version got past the checker."
     else:
@@ -340,7 +343,8 @@ def main(argv: list[str] | None = None) -> int:
                                          max_versions=args.max_versions or MAX_VERSIONS,
                                          budget_seconds=args.budget_seconds, notes=notes, ideas=ideas)
     # The day's results first (see research/alloc_day.py: 19 Nov 2026 lost a day after its research).
-    if not args.no_save:
+    # A day Claude refused is not saved: it would read as a day with no ideas.
+    if not args.no_save and not outcome.never_ran:
         ledger.append_versions(ledger.version_rows(day, outcome.versions))
         print(f"\njournal    {ledger.write_note(day, outcome.versions)}")
         if exam is not None:
@@ -365,6 +369,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.notify and not send(subject, blocks):
         print("ERROR: the message reached no channel", file=sys.stderr)
         return 1                    # the job fails, so the alert step says so
+    if outcome.never_ran:
+        print(f"ERROR: nothing was tested - {outcome.stop_detail}", file=sys.stderr)
+        return 1                    # the job fails, so scripts/watchdog.py runs the day again
     return 0
 
 

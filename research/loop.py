@@ -53,6 +53,15 @@ class LoopOutcome:
     # credential. Empty for every ordinary ending.
     stop_detail: str = ""
 
+    @property
+    def never_ran(self) -> bool:
+        """Claude refused before anything was tested: not a result about any idea.
+
+        On 21 and 23 Dec 2026 such days ended green, so nobody was told and the
+        watchdog, which re-runs failures, never tried them again.
+        """
+        return self.stopped_because == "stopped_limit" and not any(v.valid for v in self.versions)
+
 
 def run_versions(
     *,

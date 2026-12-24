@@ -761,6 +761,9 @@ def message(day: date, outcome: Any, final: Any, exam: dict | None, *, board: di
     elif exam is not None:
         verdict = (f"PASSED training but FAILED its exam year: {exam['why_not']}. "
                    + (f"Paper-traded anyway, as you asked: {promoted}" if promoted else "Not paper-traded."))
+    elif outcome.never_ran:
+        verdict = ("NOT RUN: Claude stopped the day before anything was tested. "
+                   "A day like this is tried once more by itself.")
     elif not tested:
         verdict = "NOTHING TESTED: no plan got past the checker."
     else:
@@ -881,7 +884,8 @@ def main(argv: list[str] | None = None) -> int:
     from research.blocks import Block, as_text, promote_each, send
     # The day's results are written FIRST: the ledger keeps every version's full plan, so
     # whatever fails after this, nothing the research found is lost (19 Nov 2026 lost one).
-    if not args.no_save:
+    # A day Claude refused is not saved: it would read as a day with no ideas.
+    if not args.no_save and not outcome.never_ran:
         _append(_path(LEDGER, None), version_rows(day, outcome.versions))
         print(f"\njournal    {write_note(day, outcome.versions)}")
         if exam is not None:
@@ -904,6 +908,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.notify and not send(subject, blocks):
         print("ERROR: the message reached no channel", file=sys.stderr)
         return 1                    # the job fails, so the alert step says so
+    if outcome.never_ran:
+        print(f"ERROR: nothing was tested - {outcome.stop_detail}", file=sys.stderr)
+        return 1                    # the job fails, so scripts/watchdog.py runs the day again
     return 0
 
 

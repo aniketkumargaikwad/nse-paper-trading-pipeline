@@ -7,8 +7,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from research.brain import BrainStopped  # noqa: E402
 from research.run_day import (  # noqa: E402
     nothing_to_commit,
     write_fallback,
@@ -74,3 +77,61 @@ def test_every_way_git_says_there_was_nothing_to_do_is_quiet():
 def test_a_real_commit_failure_is_not_mistaken_for_silence():
     assert nothing_to_commit("fatal: could not read Username for 'https://github.com'") is False
     assert nothing_to_commit("") is False
+
+
+# --- waiting for Claude's allowance (18, 21 and 23 Dec 2026 were lost to it) ------------------
+
+class LimitedClaude:
+    """Raises each given error in turn, then answers."""
+
+    def __init__(self, *errors):
+        self.errors, self.asked = list(errors), 0
+
+    def ask(self, prompt, schema, *, instruction=""):
+        self.asked += 1
+        if self.errors:
+            raise self.errors.pop(0)
+        return {"ok": True}
+
+
+def _limit(hours):
+    from datetime import datetime, timedelta, timezone
+
+    from research.brain import UsageLimit
+    at = None if hours is None else datetime.now(timezone.utc) + timedelta(hours=hours)
+    return UsageLimit("You've hit your session limit", at)
+
+
+def _asking(monkeypatch, claude):
+    from research import run_day as rd
+    slept = []
+    monkeypatch.setattr(rd.time, "sleep", slept.append)
+    return rd.OpusBrain(claude, [], echo=lambda *a, **k: None), slept
+
+
+def test_a_limit_that_resets_soon_is_waited_for(monkeypatch):
+    brain, slept = _asking(monkeypatch, LimitedClaude(_limit(3.1)))
+    assert brain._ask("p", {}, "i") == {"ok": True}
+    assert len(slept) == 1 and 3.1 * 3600 < slept[0] < 3.2 * 3600
+
+
+@pytest.mark.parametrize("hours", [17, None])
+def test_a_limit_too_far_off_or_undated_stops_the_day_at_once(monkeypatch, hours):
+    claude = LimitedClaude(_limit(hours))
+    brain, slept = _asking(monkeypatch, claude)
+    with pytest.raises(BrainStopped):
+        brain._ask("p", {}, "i")
+    assert slept == [] and claude.asked == 1
+
+
+def test_the_waits_of_one_day_share_one_ceiling(monkeypatch):
+    brain, slept = _asking(monkeypatch, LimitedClaude(_limit(2), _limit(2)))
+    with pytest.raises(BrainStopped):
+        brain._ask("p", {}, "i")
+    assert len(slept) == 1
+
+
+def test_waiting_costs_no_attempt(monkeypatch):
+    from research.brain import BrainError
+    brain, _ = _asking(monkeypatch, LimitedClaude(BrainError("x"), _limit(0.1), BrainError("x")))
+    assert brain._ask("p", {}, "i") == {"ok": True}

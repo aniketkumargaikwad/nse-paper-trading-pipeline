@@ -137,3 +137,29 @@ def test_a_pass_that_beats_holding_in_its_exam_is_paper_traded_once(tmp_path):
     books = pb.promoted_books(tmp_path / options_day.PROMOTED)
     assert len(rows) == 1 and [(b.kind, b.underlying, b.document is not None) for b in books] == [
         ("options", "NIFTY", True)]
+
+
+class RefusingBrain:
+    """Claude's allowance is gone before the first idea (21 and 23 Dec 2026)."""
+
+    def propose(self, **kw):
+        from research.brain import UsageLimit
+        raise UsageLimit("You've hit your weekly limit")
+
+
+def test_a_day_claude_refused_fails_the_job_and_saves_no_empty_note(monkeypatch, capsys):
+    lab = FakeLab()
+    lab.window = lambda underlying, mode, exam=False: (date(2016, 1, 1), date(2025, 10, 17))
+    sent, saved = [], []
+    monkeypatch.setattr(options_day, "Lab", lambda root: lab)
+    monkeypatch.setattr(options_day, "OptionsBrain", lambda *a, **k: RefusingBrain())
+    monkeypatch.setattr(options_day.ledger, "notes", lambda **k: [])
+    monkeypatch.setattr(options_day.ledger, "ideas_tried", lambda **k: [])
+    monkeypatch.setattr(options_day.ledger, "write_note", lambda *a, **k: saved.append(a))
+    monkeypatch.setattr(options_day.ledger, "append_versions", lambda *a, **k: saved.append(a))
+    monkeypatch.setattr(options_day.prompts, "atlas_lines", lambda root: [])
+    monkeypatch.setattr(options_day.prompts, "format_reference", lambda: "")
+    monkeypatch.setattr(options_day, "send", lambda subject, blocks: sent.append(as_text(blocks)) or True)
+    assert options_day.main(["--notify"]) == 1            # red, so the watchdog runs it again
+    assert saved == []
+    assert "NOT RUN: Claude stopped the day" in sent[0] and "weekly limit" in sent[0]

@@ -48,7 +48,11 @@ jobs:
       CANDLE_ROOT: data/candles
 
     steps:
+      # The branch's newest commit, not the one this run was started for: a re-run would
+      # otherwise start from the old copy and conflict with what its first attempt saved.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
@@ -59,10 +63,10 @@ jobs:
 
       # Pinned: research/brain.py's flags were measured against this exact
       # version, and two of them do not behave as documented. Read that
-      # module's docstring before bumping this. 2.1.282 is the first pin that
-      # knows research.brain.MODEL (2.1.251 logged it as unrecognized_model).
+      # module's docstring before bumping this. 2.1.358 knows
+      # research.brain.MODEL (2.1.282, the pin before it, does not list it).
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@2.1.282
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       # The store changes once a week, when recover-prices publishes. A key
       # per ISO week means the first run of a week misses, and restore-keys
@@ -150,7 +154,7 @@ jobs:
       # scheduled workflows are turned off after 60 days without activity.
       - name: Push the journal note
         if: always()
-        run: git push || echo "nothing to push"
+        run: python scripts/push_results.py
 
       - name: Send the message
         if: ${{ always() && inputs.track == 'single-stock' }}

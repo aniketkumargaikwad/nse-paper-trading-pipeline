@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -14,7 +15,9 @@ from research.brain import (  # noqa: E402
     BrainError,
     BrainStopped,
     Claude,
+    UsageLimit,
     build_command,
+    resets_at,
 )
 
 SCHEMA = {"type": "object", "required": ["a"], "properties": {"a": {"type": "string"}}}
@@ -152,10 +155,47 @@ def test_any_other_failure_is_a_plain_error():
         Claude(runner=run).ask("prompt", SCHEMA)
 
 
-def test_the_day_asks_opus_5_5_by_its_exact_name():
+def test_the_day_asks_opus_5_6_by_its_exact_name():
     """An alias means whatever the pinned CLI thinks the latest Opus is; the
-    owner asked for 5.5 (25 Sep 2026), so it is named outright."""
+    owner asked for 5.6 (24 Dec 2026), so it is named outright."""
     run = FakeRun(stdout=answered(a="x"))
     Claude(runner=run).ask("p", SCHEMA)
     command = run.calls[0][0]
-    assert command[command.index("--model") + 1] == "claude-opus-5-5"
+    assert command[command.index("--model") + 1] == "claude-opus-5-6"
+
+
+# --- the plan's allowance running out, worded as the CLI worded it in Dec 2026 ---------------
+
+NOON = datetime(2026, 12, 23, 10, 45, tzinfo=timezone.utc)
+
+
+@pytest.mark.parametrize("text", [
+    "You've hit your session limit \u00b7 resets 1:50pm (UTC)",
+    "You\u2019ve hit your weekly limit \u00b7 resets 3am (UTC)",
+    "You've hit your limit",
+])
+@pytest.mark.parametrize("code", [0, 1])
+def test_hitting_a_limit_is_recognised_whatever_the_exit_code(text, code):
+    with pytest.raises(UsageLimit):
+        Claude(runner=FakeRun(stdout=envelope(text), returncode=code)).ask("p", SCHEMA)
+
+
+def test_an_answer_that_mentions_a_limit_is_still_an_answer():
+    run = FakeRun(stdout=answered(a="exit once you've hit your loss limit"))
+    assert Claude(runner=run).ask("p", SCHEMA) == {"a": "exit once you've hit your loss limit"}
+
+
+@pytest.mark.parametrize("said, expected", [
+    ("resets 1:50pm (UTC)", datetime(2026, 12, 23, 13, 50, tzinfo=timezone.utc)),
+    ("resets 3am (UTC)", datetime(2026, 12, 24, 3, 0, tzinfo=timezone.utc)),
+    ("resets 12am (UTC)", datetime(2026, 12, 24, 0, 0, tzinfo=timezone.utc)),
+    ("resets 12:40pm (UTC)", datetime(2026, 12, 23, 12, 40, tzinfo=timezone.utc)),
+    ("resets 7:20pm (Asia/Kolkata)", datetime(2026, 12, 23, 13, 50, tzinfo=timezone.utc)),
+    ("resets 10:40am (UTC)", datetime(2026, 12, 23, 10, 40, tzinfo=timezone.utc)),   # just gone
+    ("resets Dec 26, 3am (UTC)", None),
+    ("resets 3am (Mars/Base)", None),
+    ("resets 25pm (UTC)", None),
+    ("", None),
+])
+def test_the_reset_time_is_read_or_left_alone(said, expected):
+    assert resets_at(said, NOON) == expected
