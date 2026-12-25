@@ -5,23 +5,13 @@
  "no_file": [
   "2026-10-20",
   "2026-11-10",
-  "2026-11-24"
+  "2026-11-24",
+  "2026-12-25"
  ],
  "added_sessions": [],
- "filled": 202,
- "filled_examples": [
-  "360ONE.NS 2026-12-24",
-  "ABB.NS 2026-12-24",
-  "ABCAPITAL.NS 2026-12-24",
-  "ADANIENSOL.NS 2026-12-24",
-  "ADANIENT.NS 2026-12-24",
-  "ADANIGREEN.NS 2026-12-24",
-  "ADANIPORTS.NS 2026-12-24",
-  "ADANIPOWER.NS 2026-12-24",
-  "ALKEM.NS 2026-12-24",
-  "AMBUJACEM.NS 2026-12-24"
- ],
- "compared": 9696,
+ "filled": 0,
+ "filled_examples": [],
+ "compared": 9898,
  "disagree": [
   {
    "ticker": "BOSCHLTD.NS",

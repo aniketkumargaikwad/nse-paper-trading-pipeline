@@ -7,8 +7,8 @@
  "as_of": "2026-12-24",
  "complete_through": "2026-12-24",
  "capital": 1000000.0,
- "value": 1069486.28,
- "nifty_hold": 1108237.8,
+ "value": 1069486.27,
+ "nifty_hold": 1108237.82,
  "state": "running",
  "equity": [
   [
@@ -233,8 +233,8 @@
   ],
   [
    "2026-12-24",
-   1069486.28,
-   1108237.8
+   1069486.27,
+   1108237.82
   ]
  ],
  "open": [
@@ -243,7 +243,7 @@
    "entered": "2026-11-02",
    "entry_price": 1398.9,
    "quantity": 71,
-   "exit_price": 1629.18,
+   "exit_price": 1629.19,
    "pnl": 16097.62,
    "pnl_if_sold_now": 16097.62
   },
@@ -262,8 +262,8 @@
    "entry_price": 2028.01,
    "quantity": 49,
    "exit_price": 2295.75,
-   "pnl": 12869.72,
-   "pnl_if_sold_now": 12869.72
+   "pnl": 12869.71,
+   "pnl_if_sold_now": 12869.71
   },
   {
    "stock": "GAIL",
@@ -298,8 +298,8 @@
    "entry_price": 394.25,
    "quantity": 253,
    "exit_price": 401.65,
-   "pnl": 1634.1,
-   "pnl_if_sold_now": 1634.1
+   "pnl": 1634.11,
+   "pnl_if_sold_now": 1634.11
   },
   {
    "stock": "TITAN",
@@ -325,8 +325,8 @@
    "entry_price": 289.04,
    "quantity": 345,
    "exit_price": 294.35,
-   "pnl": 1592.85,
-   "pnl_if_sold_now": 1592.85
+   "pnl": 1592.84,
+   "pnl_if_sold_now": 1592.84
   }
  ],
  "closed": [
@@ -358,7 +358,7 @@
    "return_pct": 16.208,
    "pnl": 16097.62,
    "bought_at": 1398.9,
-   "last": 1629.18
+   "last": 1629.19
   },
   {
    "what": "BHARTIARTL",
@@ -374,7 +374,7 @@
    "opened": "2026-11-03",
    "closed": null,
    "return_pct": 12.951,
-   "pnl": 12869.72,
+   "pnl": 12869.71,
    "bought_at": 2028.01,
    "last": 2295.75
   },
@@ -410,7 +410,7 @@
    "opened": "2026-11-06",
    "closed": null,
    "return_pct": 1.638,
-   "pnl": 1634.1,
+   "pnl": 1634.11,
    "bought_at": 394.25,
    "last": 401.65
   },
@@ -437,7 +437,7 @@
    "opened": "2026-11-23",
    "closed": null,
    "return_pct": 1.597,
-   "pnl": 1592.85,
+   "pnl": 1592.84,
    "bought_at": 289.04,
    "last": 294.35
   }

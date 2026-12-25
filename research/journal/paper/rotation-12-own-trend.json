@@ -8,7 +8,7 @@
  "complete_through": "2026-12-24",
  "capital": 500000.0,
  "value": 507714.75,
- "nifty_hold": 559300.88,
+ "nifty_hold": 559300.89,
  "state": "running",
  "equity": [
   [
@@ -224,7 +224,7 @@
   [
    "2026-12-24",
    507714.75,
-   559300.88
+   559300.89
   ]
  ],
  "open": [
@@ -306,7 +306,7 @@
    "opened": "2026-12-01",
    "closed": null,
    "return_pct": -2.424,
-   "pnl": -1007.87,
+   "pnl": -1007.88,
    "bought_at": 728.5,
    "last": 712.3
   },
@@ -360,7 +360,7 @@
    "opened": "2026-12-01",
    "closed": null,
    "return_pct": -1.536,
-   "pnl": -638.54,
+   "pnl": -638.55,
    "bought_at": 166.22,
    "last": 164.0
   },
