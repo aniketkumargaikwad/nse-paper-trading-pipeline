@@ -334,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:        # noqa: PLR0915 - one day
 
     from costs import HoldingCostModel
     from db import SupabaseStore
-    from research.brain import Claude
+    from research.brain import make_brain
     from research.journal import entries_from_versions, note_rows, write_journal
     from research.loop import DEFAULT_BUDGET_SECONDS, MAX_VERSIONS, run_versions
     from research.checker import check_proposal
@@ -400,7 +400,7 @@ def main(argv: list[str] | None = None) -> int:        # noqa: PLR0915 - one day
     print(f"training   before {windows.locked_from}")
     print(f"locked     {windows.locked_from} -> {data_end}  (opened once, at the end)")
     print(f"universe   NIFTY200 as of {as_of} ({len(stocks)} stocks)")
-    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'claude -p, model {MODEL}, no tools'}")
+    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'{MODEL}, one request per ask, no tools'}")
     print(f"versions   up to {max_versions}, budget {budget_seconds / 3600:.1f} h, "
           f"{args.workers} worker(s)")
 
@@ -413,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:        # noqa: PLR0915 - one day
           f"{len(atlas)} baseline(s) in the atlas")
 
     brain: Any = (DryBrain() if args.dry_run
-                  else OpusBrain(Claude(), format_documents(), atlas=atlas))
+                  else OpusBrain(make_brain(), format_documents(), atlas=atlas))
 
     # The sweep of each valid version, in the order the loop tested them. The
     # loop's own valid versions come out in that same order, so the two zip

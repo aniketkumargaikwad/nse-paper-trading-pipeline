@@ -859,7 +859,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--notify", action="store_true")
     args = parser.parse_args(argv)
 
-    from research.brain import MODEL, Claude
+    from research.brain import MODEL, make_brain
     from research.loop import MAX_VERSIONS
 
     if not args.skip_download or not LEVELS.exists():
@@ -872,12 +872,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"day        {day}")
     print(f"training   {lab.train[0]} -> {lab.train[1]}; exam {lab.exam[0]} -> {lab.exam[1]} (opened only on a pass)")
     print(f"menu       {len(lab.menu)} NSE indexes")
-    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'claude -p, model {MODEL}, no tools'}")
+    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'{MODEL}, one request per ask, no tools'}")
     reference, ledger = lab.reference(), read_ledger()
     for r in reference:
         print(f"reference  {r['plan']}: {r['avg_month_pct']:.2f}%/month, fall {r['worst_fall_pct']:.1f}%, t {r['alpha_t']}")
     brain: Any = DryBrain() if args.dry_run else AllocBrain(
-        Claude(), reference=reference, menu=lab.menu_table(), board=closest(board_rows(reference, ledger)))
+        make_brain(), reference=reference, menu=lab.menu_table(), board=closest(board_rows(reference, ledger)))
     outcome, final, exam = run_day(brain=brain, lab=lab, day=day, max_versions=args.max_versions or MAX_VERSIONS,
                                    budget_seconds=args.budget_seconds, notes_=notes(), ideas=ideas_tried(),
                                    seen=None if args.dry_run else tested_before(ledger, lab.menu))

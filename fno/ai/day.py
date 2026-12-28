@@ -322,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--notify", action="store_true", help="send the Telegram / email message")
     args = parser.parse_args(argv)
 
-    from research.brain import MODEL, Claude
+    from research.brain import MODEL, make_brain
     from research.loop import MAX_VERSIONS
 
     root = store.root_dir()
@@ -334,11 +334,11 @@ def main(argv: list[str] | None = None) -> int:
     for u in atlas.UNDERLYINGS:
         start, end = lab.window(u, "positional")
         print(f"{u:10s} training {start} -> {end}; exam year opened only for a passing version")
-    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'claude -p, model {MODEL}, no tools'}")
+    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'{MODEL}, one request per ask, no tools'}")
     print(f"history    {len(notes)} note(s), {len(ideas)} idea(s) tried, {len(baselines)} baseline(s)")
 
     brain: Any = (DryBrain() if args.dry_run else
-                  OptionsBrain(Claude(), format_doc=prompts.format_reference(), atlas_lines=baselines))
+                  OptionsBrain(make_brain(), format_doc=prompts.format_reference(), atlas_lines=baselines))
     outcome, final, pick, exam = run_day(brain=brain, lab=lab, day=day,
                                          max_versions=args.max_versions or MAX_VERSIONS,
                                          budget_seconds=args.budget_seconds, notes=notes, ideas=ideas)
