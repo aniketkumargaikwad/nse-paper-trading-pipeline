@@ -4,17 +4,22 @@
  "title": "Midcap150 Momentum 50, vol 18% + own 100-day + NIFTY 50 200-day filter, weekly (AI, 2026-12-26)",
  "training": "1.64% a month (20.3% a year against NIFTY 50's 12.1%), worst fall 18%, luck test t = 3.84 - on NSE's own index histories 2006-04-10 to 2025-12-24, 2008 included, fund fee charged; exam year -2.7% against NIFTY 50's -1.9%",
  "start": "2026-12-27",
- "as_of": "2026-12-28",
- "complete_through": "2026-12-28",
+ "as_of": "2026-12-29",
+ "complete_through": "2026-12-29",
  "capital": 500000.0,
- "value": 499000.0,
- "nifty_hold": 500000.0,
+ "value": 497934.64,
+ "nifty_hold": 497720.43,
  "state": "running",
  "equity": [
   [
    "2026-12-28",
    499000.0,
    500000.0
+  ],
+  [
+   "2026-12-29",
+   497934.64,
+   497720.43
   ]
  ],
  "open": [
@@ -59,46 +64,46 @@
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-28",
    "closed": null,
-   "return_pct": -0.2,
-   "pnl": -199.6,
+   "return_pct": -0.411,
+   "pnl": -410.62,
    "bought_at": 78612.28,
-   "last": 78612.28
+   "last": 78446.06
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-28",
    "closed": null,
-   "return_pct": -0.2,
-   "pnl": -199.6,
+   "return_pct": -0.411,
+   "pnl": -410.62,
    "bought_at": 78612.28,
-   "last": 78612.28
+   "last": 78446.06
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-28",
    "closed": null,
-   "return_pct": -0.2,
-   "pnl": -199.6,
+   "return_pct": -0.411,
+   "pnl": -410.62,
    "bought_at": 78612.28,
-   "last": 78612.28
+   "last": 78446.06
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-28",
    "closed": null,
-   "return_pct": -0.2,
-   "pnl": -199.6,
+   "return_pct": -0.411,
+   "pnl": -410.62,
    "bought_at": 78612.28,
-   "last": 78612.28
+   "last": 78446.06
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-28",
    "closed": null,
-   "return_pct": -0.2,
-   "pnl": -199.6,
+   "return_pct": -0.411,
+   "pnl": -410.62,
    "bought_at": 78612.28,
-   "last": 78612.28
+   "last": 78446.06
   }
  ]
 }

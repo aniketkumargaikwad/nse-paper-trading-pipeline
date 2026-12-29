@@ -4,11 +4,11 @@
  "title": "Momentum rotation, 10 stocks (R4)",
  "training": "3.5% a month in training, worst fall 43% - on today's stock list, about 1% a month of it hindsight",
  "start": "2026-10-21",
- "as_of": "2026-12-28",
- "complete_through": "2026-12-28",
+ "as_of": "2026-12-29",
+ "complete_through": "2026-12-29",
  "capital": 500000.0,
- "value": 537183.52,
- "nifty_hold": 556535.47,
+ "value": 541179.62,
+ "nifty_hold": 553997.26,
  "state": "running",
  "equity": [
   [
@@ -240,6 +240,11 @@
    "2026-12-28",
    537183.52,
    556535.47
+  ],
+  [
+   "2026-12-29",
+   541179.62,
+   553997.26
   ]
  ],
  "open": [
@@ -339,91 +344,91 @@
    "what": "LAURUSLABS",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 20.806,
-   "pnl": 10381.98,
+   "return_pct": 22.156,
+   "pnl": 11055.96,
    "bought_at": 2347.0,
-   "last": 2840.0
+   "last": 2871.7
   },
   {
    "what": "MCX",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 17.615,
-   "pnl": 8789.74,
+   "return_pct": 18.883,
+   "pnl": 9422.52,
    "bought_at": 3249.0,
-   "last": 3827.8
+   "last": 3869.0
   },
   {
    "what": "BHEL",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 14.599,
-   "pnl": 7285.07,
+   "return_pct": 14.751,
+   "pnl": 7360.88,
    "bought_at": 394.95,
-   "last": 453.4
+   "last": 454.0
   },
   {
    "what": "MOTHERSON",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 4.278,
-   "pnl": 2134.72,
+   "return_pct": 4.517,
+   "pnl": 2253.97,
    "bought_at": 159.0,
-   "last": 166.12
+   "last": 166.5
   },
   {
    "what": "AUROPHARMA",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 14.921,
-   "pnl": 7445.76,
+   "return_pct": 16.054,
+   "pnl": 8010.96,
    "bought_at": 1677.45,
-   "last": 1931.1
+   "last": 1950.1
   },
   {
    "what": "SOLARINDS",
    "opened": "2026-11-02",
    "closed": null,
-   "return_pct": 1.045,
-   "pnl": 521.45,
+   "return_pct": 2.074,
+   "pnl": 1034.87,
    "bought_at": 19438.0,
-   "last": 19680.0
+   "last": 19880.0
   },
   {
    "what": "LENSKART",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -1.744,
-   "pnl": -934.69,
+   "return_pct": -1.984,
+   "pnl": -1063.42,
    "bought_at": 728.5,
-   "last": 717.25
+   "last": 715.5
   },
   {
    "what": "DIVISLAB",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": 6.558,
-   "pnl": 3514.13,
+   "return_pct": 9.022,
+   "pnl": 4834.59,
    "bought_at": 12134.0,
-   "last": 12954.0
+   "last": 13253.0
   },
   {
    "what": "GVT&D",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -7.742,
-   "pnl": -4148.71,
+   "return_pct": -7.832,
+   "pnl": -4196.83,
    "bought_at": 4455.0,
-   "last": 4119.0
+   "last": 4115.0
   },
   {
    "what": "ADANIENSOL",
    "opened": "2026-12-01",
    "closed": null,
-   "return_pct": -6.974,
-   "pnl": -3736.9,
+   "return_pct": -6.317,
+   "pnl": -3385.13,
    "bought_at": 1340.5,
-   "last": 1249.7
+   "last": 1258.5
   }
  ]
 }
