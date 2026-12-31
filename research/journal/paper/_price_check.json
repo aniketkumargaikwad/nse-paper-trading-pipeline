@@ -1,7 +1,7 @@
 {
- "sessions": 52,
+ "sessions": 53,
  "first": "2026-10-14",
- "last": "2026-12-30",
+ "last": "2026-12-31",
  "no_file": [
   "2026-10-20",
   "2026-11-10",
@@ -11,18 +11,18 @@
  "added_sessions": [],
  "filled": 202,
  "filled_examples": [
-  "360ONE.NS 2026-12-30",
-  "ABB.NS 2026-12-30",
-  "ABCAPITAL.NS 2026-12-30",
-  "ADANIENSOL.NS 2026-12-30",
-  "ADANIENT.NS 2026-12-30",
-  "ADANIGREEN.NS 2026-12-30",
-  "ADANIPORTS.NS 2026-12-30",
-  "ADANIPOWER.NS 2026-12-30",
-  "ALKEM.NS 2026-12-30",
-  "AMBUJACEM.NS 2026-12-30"
+  "360ONE.NS 2026-12-31",
+  "ABB.NS 2026-12-31",
+  "ABCAPITAL.NS 2026-12-31",
+  "ADANIENSOL.NS 2026-12-31",
+  "ADANIENT.NS 2026-12-31",
+  "ADANIGREEN.NS 2026-12-31",
+  "ADANIPORTS.NS 2026-12-31",
+  "ADANIPOWER.NS 2026-12-31",
+  "ALKEM.NS 2026-12-31",
+  "AMBUJACEM.NS 2026-12-31"
  ],
- "compared": 10302,
+ "compared": 10504,
  "disagree": [
   {
    "ticker": "BOSCHLTD.NS",

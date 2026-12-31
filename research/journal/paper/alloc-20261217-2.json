@@ -4,11 +4,11 @@
  "title": "Midcap Mom 50, then NIFTY200 Mom 30, then Alpha Low-Vol 30, own 100-day, vol 30% (AI, 2026-12-17)",
  "training": "1.83% a month (22.5% a year against NIFTY 50's 12.1%), worst fall 27%, luck test t = 3.91 - on NSE's own index histories 2006-04-10 to 2025-12-16, 2008 included, fund fee charged; exam year -9.9% against NIFTY 50's +0.4% - FAILED: 10.3 points behind NIFTY 50 in the exam year (limit 5)",
  "start": "2026-12-18",
- "as_of": "2026-12-30",
- "complete_through": "2026-12-30",
+ "as_of": "2026-12-31",
+ "complete_through": "2026-12-31",
  "capital": 500000.0,
- "value": 474686.01,
- "nifty_hold": 487369.42,
+ "value": 476663.35,
+ "nifty_hold": 491863.44,
  "state": "running",
  "equity": [
   [
@@ -50,12 +50,21 @@
    "2026-12-30",
    474686.01,
    487369.42
+  ],
+  [
+   "2026-12-31",
+   476663.35,
+   491863.44
   ]
  ],
  "open": [
   {
+   "holding": "NIFTY ALPHA LOW-VOLATILITY 30",
+   "share": "20%"
+  },
+  {
    "holding": "NIFTY MIDCAP150 MOMENTUM 50",
-   "share": "100%"
+   "share": "80%"
   },
   {
    "holding": "cash (6% a year)",
@@ -87,53 +96,67 @@
    "decided": "2026-12-17",
    "filled": "2026-12-18",
    "action": "part 5: NIFTY MIDCAP150 MOMENTUM 50 100%"
+  },
+  {
+   "decided": "2026-12-30",
+   "filled": "2026-12-31",
+   "action": "part 4: NIFTY ALPHA LOW-VOLATILITY 30 100%"
   }
  ],
  "round_trips": [
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-18",
-   "closed": null,
-   "return_pct": -5.049,
-   "pnl": -5038.91,
+   "closed": "2026-12-31",
+   "return_pct": -4.774,
+   "pnl": -4764.63,
    "bought_at": 80254.07,
-   "last": 76362.54
+   "last": 76743.61
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-18",
    "closed": null,
-   "return_pct": -5.049,
-   "pnl": -5038.91,
+   "return_pct": -4.574,
+   "pnl": -4565.03,
    "bought_at": 80254.07,
-   "last": 76362.54
+   "last": 76743.61
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-18",
    "closed": null,
-   "return_pct": -5.049,
-   "pnl": -5038.91,
+   "return_pct": -4.574,
+   "pnl": -4565.03,
    "bought_at": 80254.07,
-   "last": 76362.54
+   "last": 76743.61
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-18",
    "closed": null,
-   "return_pct": -5.049,
-   "pnl": -5038.91,
+   "return_pct": -4.574,
+   "pnl": -4565.03,
    "bought_at": 80254.07,
-   "last": 76362.54
+   "last": 76743.61
   },
   {
    "what": "NIFTY MIDCAP150 MOMENTUM 50",
    "opened": "2026-12-18",
    "closed": null,
-   "return_pct": -5.049,
-   "pnl": -5038.91,
+   "return_pct": -4.574,
+   "pnl": -4565.03,
    "bought_at": 80254.07,
-   "last": 76362.54
+   "last": 76743.61
+  },
+  {
+   "what": "NIFTY ALPHA LOW-VOLATILITY 30",
+   "opened": "2026-12-31",
+   "closed": null,
+   "return_pct": -0.2,
+   "pnl": -190.67,
+   "bought_at": 35284.91,
+   "last": 35284.91
   }
  ]
 }
