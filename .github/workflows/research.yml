@@ -65,6 +65,8 @@ jobs:
       # version, and two of them do not behave as documented. Read that
       # module's docstring before bumping this. 2.1.358 knows
       # research.brain.MODEL (2.1.282, the pin before it, does not list it).
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       # The store changes once a week, when recover-prices publishes. A key
       # per ISO week means the first run of a week misses, and restore-keys
@@ -83,10 +85,7 @@ jobs:
         run: |
           python -m research.alloc_day --max-versions "${{ inputs.max_versions || 5 }}" --commit-journal --notify
         env:
-          # AI: free OpenRouter models only (research/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          LLM_REASON: ${{ vars.LLM_REASON }}   # optional: comma-separated model ids, best first
-          LLM_RESERVE: "0"   # research comes first: it may use the last free request of the day
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_RESEARCH_BOT_TOKEN || secrets.TELEGRAM_RESEARCH_BOT || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_RESEARCH_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -102,10 +101,7 @@ jobs:
         run: |
           python -m research.rotation_day --max-versions "${{ inputs.max_versions || 5 }}" --commit-journal --notify
         env:
-          # AI: free OpenRouter models only (research/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          LLM_REASON: ${{ vars.LLM_REASON }}   # optional: comma-separated model ids, best first
-          LLM_RESERVE: "0"   # research comes first: it may use the last free request of the day
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_RESEARCH_BOT_TOKEN || secrets.TELEGRAM_RESEARCH_BOT || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_RESEARCH_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
@@ -141,10 +137,7 @@ jobs:
             --fallback-file research-fallback.json \
             --commit-journal
         env:
-          # AI: free OpenRouter models only (research/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          LLM_REASON: ${{ vars.LLM_REASON }}   # optional: comma-separated model ids, best first
-          LLM_RESERVE: "0"   # research comes first: it may use the last free request of the day
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
       # Only exists when the database refused the day. Keeping it means a
       # refused write costs a re-upload, not a re-run.

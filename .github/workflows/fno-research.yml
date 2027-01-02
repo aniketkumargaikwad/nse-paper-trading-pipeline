@@ -59,6 +59,8 @@ jobs:
       - run: pip install -r requirements.txt
 
       # The same pin as research.yml; read research/brain.py before bumping.
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
 
       # The whole F&O store (about 1 GB; R2 charges nothing to read it out).
       # fno-daily keeps it current every weekday evening.
@@ -79,10 +81,7 @@ jobs:
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             --commit-journal --notify
         env:
-          # AI: free OpenRouter models only (research/llm.py); nothing on the Claude plan (owner, 28 Dec 2026).
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          LLM_REASON: ${{ vars.LLM_REASON }}   # optional: comma-separated model ids, best first
-          LLM_RESERVE: "0"   # research comes first: it may use the last free request of the day
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_OPTIONS_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_OPTIONS_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

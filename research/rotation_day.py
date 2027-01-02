@@ -553,7 +553,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--notify", action="store_true")
     args = parser.parse_args(argv)
 
-    from research.brain import MODEL, make_brain
+    from research.brain import MODEL, Claude
     from research.loop import MAX_VERSIONS
 
     if not args.skip_download or not CLOSES.exists():
@@ -567,11 +567,11 @@ def main(argv: list[str] | None = None) -> int:
     day = datetime.now(IST).date()
     print(f"day        {day}")
     print(f"training   {lab.train[0]} -> {lab.train[1]}; exam {lab.exam[0]} -> {lab.exam[1]} (opened only on a pass)")
-    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'{MODEL}, one request per ask, no tools'}")
+    print(f"brain      {'dry run - no AI is asked' if args.dry_run else f'claude -p, model {MODEL}, no tools'}")
     base = stats(lab.baseline(), closes[INDEX])
     print(f"baseline   {base['cagr_pct']}%/yr on today's list (biased), worst fall {base['worst_fall_pct']}%")
     n, ideas = notes(), ideas_tried()
-    brain: Any = DryBrain() if args.dry_run else RotationBrain(make_brain(), baseline=base)
+    brain: Any = DryBrain() if args.dry_run else RotationBrain(Claude(), baseline=base)
     outcome, final, exam = run_day(brain=brain, lab=lab, day=day, max_versions=args.max_versions or MAX_VERSIONS,
                                    budget_seconds=args.budget_seconds, notes_=n, ideas=ideas)
     from research.blocks import Block, as_text, promote_each, send

@@ -53,3 +53,18 @@ holidays:
                    #   muhurat session exists, which this system ignores)
     - 2026-11-24   # Guru Nanak Jayanti               (VERIFY - lunar)
     - 2026-12-25   # Christmas                        (fixed - reliable)
+
+  # Weekday closures only. Taken on 2 Jan 2027 from BSE's 2027 trading-holiday page (equity and
+  # equity derivatives), which agrees with Zerodha's NSE list and Upstox's NSE calendar. NSE's
+  # own page confirms the Diwali date; its table could not be read by script.
+  2027:
+    - 2027-01-26   # Republic Day
+    - 2027-03-10   # Id-ul-Fitr
+    - 2027-03-22   # Holi
+    - 2027-03-26   # Good Friday
+    - 2027-04-14   # Dr. Ambedkar Jayanti
+    - 2027-04-15   # Ram Navami
+    - 2027-04-19   # Mahavir Jayanti
+    - 2027-05-17   # Bakri Id
+    - 2027-06-16   # Muharram
+    - 2027-10-29   # Diwali (Laxmi Pujan); a muhurat session exists, which this system ignores

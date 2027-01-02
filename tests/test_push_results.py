@@ -97,3 +97,11 @@ def test_the_two_research_jobs_pin_the_same_claude():
     pins = {re.search(r"claude-code@(\S+)", (WORKFLOWS / n).read_text(encoding="utf-8"))[1]
             for n in ("research.yml", "fno-research.yml")}
     assert len(pins) == 1
+
+
+def test_the_research_jobs_run_on_claude():
+    """28 Dec 2026: a rule meant for the owner's other projects moved this one to free models."""
+    for name in ("research.yml", "fno-research.yml"):
+        text = (WORKFLOWS / name).read_text(encoding="utf-8")
+        assert "CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" in text, name
+        assert "OPENROUTER" not in text, name

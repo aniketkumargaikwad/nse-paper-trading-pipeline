@@ -1,9 +1,4 @@
-"""Ask the AI, with no tools and a fixed answer shape.
-
-Since 28 Dec 2026 (owner: nothing on the Claude plan) every ask is ONE request to free OpenRouter models
-(research/llm.py, role "reason"): `make_brain()` returns `OpenRouter`, which keeps the same `ask()` contract.
-A plain HTTP call has no tools at all, so design 2.4 holds by construction. The `Claude` class below is the
-old CLI path, kept only for its tests and history; nothing in the daily runs creates it any more.
+"""Ask Opus, with no tools and a fixed answer shape.
 
 Every call is one non-interactive `claude -p` with EVERY tool removed, so
 Claude cannot read a file, run a command or reach the network. That is what
@@ -66,10 +61,9 @@ TIMEOUT_SECONDS = 900
 # named exactly. Not the alias `opus`: an alias means whatever the PINNED CLI
 # thinks the latest Opus is, so it only moves when the workflows bump the CLI.
 # Bump both together: 2.1.282, the pin before 2.1.358, does not list 5.6.
-# The old CLI path's model (class Claude, tests only).
-CLAUDE_MODEL = "claude-opus-5-6"
-# What the runs record as the brain: free OpenRouter models, best first (research/llm.py ROLES["reason"]).
-MODEL = "free OpenRouter models (reason role)"
+# From 28 Dec 2026 to 2 Jan 2027 the research ran on free OpenRouter models, by a
+# rule the owner meant for his OTHER projects. This project stays on Opus 5.6.
+MODEL = "claude-opus-5-6"
 # With no tools there is nothing to iterate on, so one turn is the answer.
 # The second is headroom for a turn spent on a preamble.
 MAX_TURNS = 2
@@ -226,7 +220,7 @@ class Claude:
     def __init__(
         self,
         *,
-        model: str = CLAUDE_MODEL,
+        model: str = MODEL,
         runner: Callable[..., Any] = subprocess.run,
         timeout: int = TIMEOUT_SECONDS,
     ) -> None:
@@ -272,28 +266,3 @@ class Claude:
                 f" ({envelope.get('subtype') or envelope.get('terminal_reason') or 'no reason given'})"
             )
         return read_answer(said, schema)
-
-
-class OpenRouter:
-    """One request per ask to free OpenRouter models (research/llm.py). No tools exist on this path at all.
-
-    Same contract as `Claude.ask`: the answer shape goes in words after the prompt, the reply is parsed by
-    `read_answer`. When no free answer is left today (or no free model answers), the day stops cleanly with
-    UsageLimit; with no reset time given, run_day does not wait for it.
-    """
-
-    def ask(
-        self, prompt: str, schema: dict[str, Any], *, instruction: str = "Follow the input."
-    ) -> dict[str, Any]:
-        from research import llm
-
-        try:
-            said = llm.ask(f"{instruction}\n\n{answer_request(prompt, schema)}", "reason")
-        except llm.Unavailable as exc:
-            raise UsageLimit(f"no free AI answer: {exc}", None) from exc
-        return read_answer(said.replace("<<<CUT>>>", "").strip(), schema)
-
-
-def make_brain() -> OpenRouter:
-    """The brain every daily run uses (owner, 28 Dec 2026: free OpenRouter models only)."""
-    return OpenRouter()

@@ -276,7 +276,7 @@ def test_the_window_flag_needs_no_credentials(monkeypatch, capsys):
     # "How long have I got" must be answerable on a laptop with nothing set
     # up, or it gets asked too late.
     monkeypatch.setattr(recover_prices, "load_holidays", lambda *a, **k: HOLIDAYS)
-    monkeypatch.setattr(recover_prices, "covered_years", lambda *a, **k: frozenset({2026}))
+    monkeypatch.setattr(recover_prices, "covered_years", lambda *a, **k: frozenset({date.today().year}))
     monkeypatch.setitem(
         sys.modules, "yfinance_client",
         type(sys)("yfinance_client"),
